@@ -1,4 +1,13 @@
-# sherpacarta — Last Updated 2026-10-27 by Sherpa (THOR weekly guide refresh)
+# sherpacarta — Last Updated 2026-11-11 by Sherpa (THOR weekly guide refresh)
+
+- **2026-10-27 `d3e94bb`** (Sherpa, weekly guide refresh) — docs-only: this commit logged
+  `538ab52` into LATEST-UPDATE (the deploy log had been one release behind HEAD). No JS/CSS
+  change — cache stamps unchanged: SW **v9.10**, asset **v=921**. HEAD of `main` this run:
+  **`d3e94bb`**.
+  Live-verified 2026-11-11: served asset `v=921`, SW `sherpacarta-v9.10`, `/start` 308,
+  `/feed.xml` live, no tracked "zero tracking" copy in `git grep`. FAQ bank Q1–Q8 all still
+  re-verify against the live origin (SW v9.10 / v=921 unchanged); no new real user question
+  this week (banked Q9 only happens on a genuine question).
 
 - **2026-10-25 `538ab52`** (Ziggy) — docs-only: logged `54bd520` live (the deploy log had been
   one release behind; this commit is the correction, not a product change). No JS/CSS change —
