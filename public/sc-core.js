@@ -1489,21 +1489,10 @@ const cursorEl = document.getElementById('cursor');
 const cursorRingEl = document.getElementById('cursor-ring');
 let cx=0,cy=0,rx=0,ry=0;
 function initCustomCursor(){
-  if(!cursorEl||!cursorRingEl)return;
-  if(window.SCA11y?.shouldUseSystemCursor?.())return;
-  if(document.body.classList.contains('no-custom-cursor'))return;
-  document.addEventListener('mousemove',e=>{
-    cx=e.clientX;cy=e.clientY;
-    cursorEl.style.left=cx+'px';cursorEl.style.top=cy+'px';
-  });
-  function animateCursorRing(){
-    rx+=(cx-rx)*.14;ry+=(cy-ry)*.14;
-    cursorRingEl.style.left=rx+'px';cursorRingEl.style.top=ry+'px';
-    requestAnimationFrame(animateCursorRing);
-  }
-  animateCursorRing();
-  document.addEventListener('mousedown',()=>{cursorEl.style.transform='translate(-50%,-50%) scale(.7)'});
-  document.addEventListener('mouseup',()=>{cursorEl.style.transform='translate(-50%,-50%) scale(1)'});
+  // Decorative cursor is off. It hid the real pointer on every page that
+  // loads the stylesheet without these two elements, and its trail felt late.
+  if(cursorEl)cursorEl.style.display='none';
+  if(cursorRingEl)cursorRingEl.style.display='none';
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initCustomCursor);
 else setTimeout(initCustomCursor,0);
@@ -1571,7 +1560,9 @@ document.querySelectorAll('[data-count]').forEach(el=>cntObs.observe(el));
   window.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;},{passive:true});
   canvas.addEventListener('mouseleave',()=>{mx=my=-9999;});
   for(let i=0;i<62;i++)particles.push({x:Math.random()*1600,y:Math.random()*900,vx:(Math.random()-.5)*.26,vy:(Math.random()-.5)*.26,r:Math.random()*1.6+.35,o:Math.random()*.55+.18});
+  let frame=0;
   function draw(){
+    frame=0;
     ctx.clearRect(0,0,W,H);
     particles.forEach(p=>{
       // subtle mouse repulsion for premium feel
@@ -1586,10 +1577,11 @@ document.querySelectorAll('[data-count]').forEach(el=>cntObs.observe(el));
       p.vx*=0.985; p.vy*=0.985;
       if(p.x<0)p.x=W;if(p.x>W)p.x=0;if(p.y<0)p.y=H;if(p.y>H)p.y=0;
       ctx.beginPath();ctx.arc(p.x*W/1600,p.y*H/900,p.r,0,Math.PI*2);
-      ctx.fillStyle=`rgba(16,185,129,${p.o})`;ctx.shadowColor='#10b981';ctx.shadowBlur=6;ctx.fill();ctx.shadowBlur=0;
+      ctx.fillStyle=`rgba(16,185,129,${p.o})`;ctx.fill();
     });
-    requestAnimationFrame(draw);
+    if(!document.hidden) frame=requestAnimationFrame(draw);
   }
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden && !frame) frame=requestAnimationFrame(draw);});
   draw();
 })();
 

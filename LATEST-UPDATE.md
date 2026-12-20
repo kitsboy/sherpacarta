@@ -1,3 +1,5 @@
+- **2026-12-20** (THOR) — The system mouse is visible again. The stylesheet had `cursor: none` on every page, and only the homepage drew a replacement, which also lagged. Particles stop while the tab is hidden. Stamps: SW **v9.13**, asset **v=924**.
+
 - **2026-12-20** (THOR) — Homepage no longer stacks a second Read → Sign → Verify bar, or a “30 seconds” line, on top of the new first step. Stamps: SW **v9.12**, asset **v=923**.
 
 # sherpacarta — Last Updated 2026-12-20 homepage comprehension
