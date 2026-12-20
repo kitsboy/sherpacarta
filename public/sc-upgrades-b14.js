@@ -447,8 +447,9 @@
     );
   });
 
-  /* ── 714: Hero urgency ticker (honest) ── */
+  /* ── 714: do not put a second urgency line under the homepage choice ── */
   feat(714, 'Hero urgency line', () => {
+    if (document.querySelector('.hero-choice')) return;
     const hero = document.querySelector('.hero-inner');
     if (!hero || hero.querySelector('.hero-urgency')) return;
     const el = document.createElement('p');

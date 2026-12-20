@@ -1,11 +1,14 @@
 (() => {
   'use strict';
   const path = location.pathname.replace(/\/$/, '') || '/';
-  const stages = path.includes('verify') || path.includes('archive') || path.includes('cite') ? ['Read', 'Sign', 'Verify'] : path.includes('sign') || path.includes('join') ? ['Read', 'Sign', 'Verify'] : ['Read', 'Sign', 'Verify'];
-  const current = path.includes('verify') || path.includes('archive') || path.includes('cite') ? 'Verify' : path.includes('sign') || path.includes('join') ? 'Sign' : 'Read';
-  const labels = { Read: '/', Sign: '/#sign', Verify: '/verify.html' };
   const main = document.querySelector('main');
   if (!main || document.querySelector('[data-sc-journey]')) return;
+  // The homepage already says read, then sign. A second Read/Sign/Verify bar above it splits the first screen.
+  if (path === '/') return;
+
+  const stages = ['Read', 'Sign', 'Verify'];
+  const current = path.includes('verify') || path.includes('archive') || path.includes('cite') ? 'Verify' : path.includes('sign') || path.includes('join') ? 'Sign' : 'Read';
+  const labels = { Read: '/', Sign: '/#sign', Verify: '/verify.html' };
 
   const nav = document.createElement('nav');
   nav.dataset.scJourney = 'true'; nav.className = 'sc-journey-context'; nav.setAttribute('aria-label', 'Journey stage');

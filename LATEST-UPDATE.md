@@ -1,3 +1,5 @@
+- **2026-12-20** (THOR) — Homepage no longer stacks a second Read → Sign → Verify bar, or a “30 seconds” line, on top of the new first step. Stamps: SW **v9.12**, asset **v=923**.
+
 # sherpacarta — Last Updated 2026-12-20 homepage comprehension
 
 - **2026-12-20** (THOR) — Homepage tells one story. First screen: read one article, sign on this device, Canada as a text link that is not a House of Commons e-petition. Ticker no longer says the charter is law or that eight languages are done. Stat numbers stay 114 and 811 (no count-up). On-device count cannot stick on NaN, and it is not labeled as seed data. Press, demo map, calculator, offline films, empty coalition, and the long Canada block stay in the source and are off the first path. Cache stamps: SW **v9.11**, asset **v=922**.
