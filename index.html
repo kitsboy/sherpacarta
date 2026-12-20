@@ -34,12 +34,12 @@
 <meta name="author" content="SherpaCarta Global Movement">
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#030605">
-<link rel="icon" href="/favicon.svg?v=924" type="image/svg+xml">
-<link rel="icon" href="/favicon.png?v=924" type="image/png" sizes="48x48">
-<link rel="icon" href="/favicon-32.png?v=924" type="image/png" sizes="32x32">
-<link rel="icon" href="/brand-mark.png?v=924" type="image/png" sizes="any">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=924">
-<link rel="shortcut icon" href="/favicon.png?v=924">
+<link rel="icon" href="/favicon.svg?v=925" type="image/svg+xml">
+<link rel="icon" href="/favicon.png?v=925" type="image/png" sizes="48x48">
+<link rel="icon" href="/favicon-32.png?v=925" type="image/png" sizes="32x32">
+<link rel="icon" href="/brand-mark.png?v=925" type="image/png" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=925">
+<link rel="shortcut icon" href="/favicon.png?v=925">
 <link rel="canonical" href="https://sherpacarta.org/">
 <link rel="alternate" type="application/rss+xml" title="SherpaCarta" href="https://sherpacarta.org/feed.xml">
 <link rel="alternate" type="application/feed+json" title="SherpaCarta JSON" href="https://sherpacarta.org/feed.json">
@@ -112,18 +112,18 @@
 @font-face{font-family:'DM Mono';font-style:normal;font-weight:500;font-display:swap;src:url('/fonts/dmmono-500.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 .rss-chip{display:inline-flex;align-items:center;gap:4px;border:1px solid rgba(251,146,60,.45);background:rgba(251,146,60,.12);color:#fdba74;border-radius:999px;padding:1px 8px;font-size:10px;font-weight:700;text-decoration:none}
 </style>
-<link rel="stylesheet" href="/vendor/fontawesome/css/all.min.css?v=924">
+<link rel="stylesheet" href="/vendor/fontawesome/css/all.min.css?v=925">
 
-<link rel="stylesheet" href="/sc-main.css?v=924">
+<link rel="stylesheet" href="/sc-main.css?v=925">
 <!-- Suite ops analytics: first-party Umami (no third-party ads). -->
 <script defer src="https://analytics.giveabit.io/script.js" data-website-id="9b6f05bf-286e-4b21-9094-1d675f9b4442"></script>
-<script defer src="/js/sc-analytics.js?v=924"></script>
-<script defer src="/js/sc-top30.js?v=924"></script>
-<script defer src="/js/sc-next100.js?v=924"></script>
-<script defer src="/js/sc-disclosure.js?v=924"></script>
-<script defer src="/js/sc-route-ux.js?v=924"></script>
-<script defer src="/js/sc-rights-reader.js?v=924" data-reader-disabled="true"></script>
-<script defer src="/js/sc-reliability.js?v=924"></script>
+<script defer src="/js/sc-analytics.js?v=925"></script>
+<script defer src="/js/sc-top30.js?v=925"></script>
+<script defer src="/js/sc-next100.js?v=925"></script>
+<script defer src="/js/sc-disclosure.js?v=925"></script>
+<script defer src="/js/sc-route-ux.js?v=925"></script>
+<script defer src="/js/sc-rights-reader.js?v=925" data-reader-disabled="true"></script>
+<script defer src="/js/sc-reliability.js?v=925"></script>
 <script>
 /* kill-ambient: remove legacy Ambient control if present (stale SW / cache) */
 (function(){function kill(){var el=document.getElementById('audio-indicator');if(el)el.remove();}
@@ -593,122 +593,6 @@ setTimeout(kill,0);setTimeout(kill,500);}());
 </section>
 
 <!-- ════════════════════════════════════════════════════════
-     RIGHTS CALCULATOR
-════════════════════════════════════════════════════════ -->
-<section class="sc-home-parked section" style="background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border)" aria-labelledby="calc-heading">
-  <div class="section-max">
-    <div class="section-label"><span>Interactive Tool</span></div>
-    <h2 class="section-h2 reveal" id="calc-heading">Rights Protection Calculator</h2>
-    <p class="reveal" style="color:var(--text2);font-size:.875rem;max-width:480px">Assess your digital rights protection score based on your country and usage context.</p>
-    <div class="calc-grid reveal">
-      <div class="calc-card">
-        <div class="calc-label">Your Country / Region</div>
-        <select class="calc-select" id="calc-country" onchange="calcRights()" aria-label="Select country">
-          <option value="">Select region...</option>
-          <option value="eu">🇪🇺 European Union (GDPR)</option>
-          <option value="us">🇺🇸 United States</option>
-          <option value="uk">🇬🇧 United Kingdom</option>
-          <option value="cn">🇨🇳 China / PRC</option>
-          <option value="ru">🇷🇺 Russia</option>
-          <option value="ca">🇨🇦 Canada</option>
-          <option value="in">🇮🇳 India</option>
-          <option value="au">🇦🇺 Australia</option>
-          <option value="br">🇧🇷 Brazil</option>
-          <option value="ng">🇳🇬 Nigeria / Sub-Saharan Africa</option>
-          <option value="xx">⚠️ Authoritarian Regime</option>
-        </select>
-        <div class="calc-label">Primary Digital Activity</div>
-        <select class="calc-select" id="calc-use" onchange="calcRights()" aria-label="Select digital activity">
-          <option value="">Select activity...</option>
-          <option value="social">Social Media / Personal</option>
-          <option value="journalism">Journalism / Activism</option>
-          <option value="finance">Financial / Crypto</option>
-          <option value="business">Business / Enterprise</option>
-          <option value="medical">Health / Medical Data</option>
-          <option value="political">Political Expression</option>
-        </select>
-        <div class="calc-label">Encryption Level</div>
-        <select class="calc-select" id="calc-enc" onchange="calcRights()" aria-label="Select encryption level">
-          <option value="">Select encryption...</option>
-          <option value="none">None / Default apps</option>
-          <option value="basic">Basic (HTTPS only)</option>
-          <option value="e2e">End-to-end encrypted</option>
-          <option value="full">Full stack (VPN + E2E + local encrypt)</option>
-        </select>
-      </div>
-      <div class="calc-card" style="display:flex;flex-direction:column;justify-content:space-between">
-        <div>
-          <div class="calc-label">Protection Score</div>
-          <div class="calc-result">
-            <div id="calc-score" class="calc-score">—</div>
-            <div id="calc-verdict" class="calc-verdict">Select options to calculate your rights score</div>
-            <div class="rights-meter"><div id="rights-fill" class="rights-fill" style="width:0%"></div></div>
-          </div>
-        </div>
-        <div id="calc-recs" style="display:none;margin-top:1rem">
-          <div class="calc-label">SherpaCarta Recommends</div>
-          <div id="calc-recs-list" style="font-size:.75rem;color:var(--text2);line-height:2"></div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ════════════════════════════════════════════════════════
-     VIDEO — official 2-min film + companion HRF feature
-════════════════════════════════════════════════════════ -->
-<section class="sc-home-parked section" id="film" aria-labelledby="video-heading">
-  <div class="section-max">
-    <div class="section-label"><span>Watch</span></div>
-    <h2 class="section-h2 reveal" id="video-heading">SherpaCarta films<br><em class="mission-em">A first invitation for the digital age</em></h2>
-    <p class="reveal sc-film-intro">The SherpaCarta films are temporarily offline while verified, audio-bearing public media files are restored.</p>
-
-    <div class="video-wrapper reveal sc-film-secondary" style="margin-top:1.75rem">
-      <div class="video-header">
-        <div class="video-title">COMPANION — HUMAN RIGHTS FOUNDATION · WHY BITCOIN MATTERS</div>
-        <a class="video-live" href="https://www.youtube.com/watch?v=KG0Q05Lnm7s" target="_blank" rel="noopener noreferrer" style="text-decoration:none">YouTube ↗</a>
-      </div>
-      <div class="video-embed sc-film-embed">
-        <iframe
-          src="https://www.youtube-nocookie.com/embed/KG0Q05Lnm7s?rel=0"
-          title="Why Bitcoin matters for human rights, in two minutes — Human Rights Foundation"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-          allowfullscreen
-          loading="lazy"
-          referrerpolicy="strict-origin-when-cross-origin"></iframe>
-      </div>
-      <div class="video-caption">Why financial freedom and digital rights travel together — Human Rights Foundation (external) · <a href="https://www.youtube.com/watch?v=KG0Q05Lnm7s" target="_blank" rel="noopener noreferrer">Open on YouTube ↗</a></div>
-    </div>
-  </div>
-</section>
-
-<!-- ════════════════════════════════════════════════════════
-     ORGANIZATIONS (Feature 33)
-════════════════════════════════════════════════════════ -->
-<section class="sc-home-parked" id="orgs" class="section" style="background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border)" aria-labelledby="orgs-heading">
-  <div class="section-max">
-    <div class="section-label"><span>Coalition</span></div>
-    <h2 class="section-h2 reveal" id="orgs-heading">Build the Coalition<br><em class="mission-em">We Seek Your Endorsement</em></h2>
-    <p class="org-section-note reveal">SherpaCarta is assembling a global coalition of NGOs, universities, newsrooms, and municipalities. <strong>These are seats we are filling — not claimed endorsements.</strong> Be among the first to stand publicly for digital rights.</p>
-    <div class="org-grid reveal">
-      <div class="org-card seek"><div class="org-icon">🏛️</div><div class="org-name">Digital Rights NGOs</div><div class="org-type">Civil society · Global</div><div class="org-status">Seat open</div></div>
-      <div class="org-card seek"><div class="org-icon">🛡️</div><div class="org-name">Privacy Advocates</div><div class="org-type">Advocacy · All regions</div><div class="org-status">Seat open</div></div>
-      <div class="org-card seek"><div class="org-icon">📡</div><div class="org-name">Open Internet Bodies</div><div class="org-type">Standards · Multi-stakeholder</div><div class="org-status">Seat open</div></div>
-      <div class="org-card seek"><div class="org-icon">⚖️</div><div class="org-name">Legal &amp; Policy Orgs</div><div class="org-type">Law · Model bills</div><div class="org-status">Seat open</div></div>
-      <div class="org-card seek"><div class="org-icon">🎓</div><div class="org-name">Universities &amp; Research</div><div class="org-type">Academia · Clinics</div><div class="org-status">Seat open</div></div>
-      <div class="org-card seek"><div class="org-icon">📰</div><div class="org-name">Press Freedom Orgs</div><div class="org-type">Journalism · Watchdogs</div><div class="org-status">Seat open</div></div>
-    </div>
-    <div class="org-join-cta reveal">
-      <p><strong>Your organization can endorse SherpaCarta.</strong> We list only verified public endorsements — never invented names. Include your org, contact, and a short statement of support.</p>
-      <div style="display:flex;flex-wrap:wrap;gap:.5rem">
-        <a class="cta-main" href="mailto:hello@giveabit.io?subject=SherpaCarta%20Organizational%20Endorsement&body=Organization%3A%0AWebsite%3A%0AContact%20name%3A%0AEmail%3A%0AShort%20public%20statement%20of%20support%3A%0A" style="text-decoration:none"><i class="fas fa-handshake"></i> Request endorsement listing</a>
-        <a class="cta-sec" href="/briefing.html" style="text-decoration:none"><i class="fas fa-file-pdf"></i> Send them the briefing</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ════════════════════════════════════════════════════════
      FAQ (Feature 34)
 ════════════════════════════════════════════════════════ -->
 <section id="faq" class="section" aria-labelledby="faq-heading">
@@ -839,79 +723,6 @@ setTimeout(kill,0);setTimeout(kill,500);}());
 </section>
 
 <!-- ════════════════════════════════════════════════════════
-     PRESS (Feature 36) — centered media grid
-════════════════════════════════════════════════════════ -->
-<section class="sc-home-parked section press-section" aria-labelledby="press-heading">
-  <div class="section-max press-section-inner">
-    <div class="press-header reveal">
-      <div class="section-label" style="justify-content:center"><span>Media &amp; Discourse</span></div>
-      <h2 class="press-heading" id="press-heading">As Discussed In</h2>
-      <p class="press-sub">The outlets and communities where digital rights, privacy, and algorithmic accountability are debated — the conversation SherpaCarta joins.</p>
-      <p class="press-honest">These links point to outlets and communities we recommend for the digital-rights conversation — they are references, not claims of coverage or endorsement of SherpaCarta.</p>
-      <div class="sc-empty sc-empty-inline" role="note">
-        <strong>No coverage claimed</strong>
-        <span>SherpaCarta has not been placed in these outlets. Journalists: start with the kit, then pitch.</span>
-        <div class="sc-empty-actions">
-          <a class="btn btn-primary" href="/press-kit.html">Press kit</a>
-          <a class="btn btn-ghost" href="mailto:hello@giveabit.io?subject=Sherpacarta%20Press">Pitch a story</a>
-        </div>
-      </div>
-    </div>
-    <div class="press-marquee" aria-hidden="true">
-      <div class="press-marquee-track"></div>
-    </div>
-    <div class="press-grid reveal" role="list">
-      <a class="press-card" role="listitem" href="https://www.theguardian.com/technology/data-and-computer-security" target="_blank" rel="noopener noreferrer" title="The Guardian — data &amp; security coverage" data-icon="theguardian" data-name="The Guardian" data-accent="#052962" style="--press-accent:#052962;--press-glow:rgba(5,41,98,.35)">
-        <div class="press-card-icon" aria-hidden="true"></div>
-        <span class="press-card-name">The Guardian</span>
-        <span class="press-card-tag">Investigative journalism</span>
-        <span class="press-card-link-hint"><i class="fas fa-arrow-up-right-from-square"></i></span>
-      </a>
-      <a class="press-card" role="listitem" href="https://www.wired.com/tag/privacy/" target="_blank" rel="noopener noreferrer" title="Wired — privacy &amp; tech culture" data-icon="wired" data-name="Wired" data-accent="#000000" style="--press-accent:#ff0080;--press-glow:rgba(255,0,128,.28)">
-        <div class="press-card-icon" aria-hidden="true"></div>
-        <span class="press-card-name">Wired</span>
-        <span class="press-card-tag">Tech &amp; culture</span>
-        <span class="press-card-link-hint"><i class="fas fa-arrow-up-right-from-square"></i></span>
-      </a>
-      <a class="press-card" role="listitem" href="https://www.eff.org/deeplinks" target="_blank" rel="noopener noreferrer" title="EFF Deeplinks — digital civil liberties" data-icon="eff" data-name="EFF" data-accent="#ffcc00" style="--press-accent:#ffcc00;--press-glow:rgba(255,204,0,.25)">
-        <div class="press-card-icon" aria-hidden="true"></div>
-        <span class="press-card-name">EFF Blog</span>
-        <span class="press-card-tag">Digital civil liberties</span>
-        <span class="press-card-link-hint"><i class="fas fa-arrow-up-right-from-square"></i></span>
-      </a>
-      <a class="press-card" role="listitem" href="https://www.vice.com/en/topic/surveillance" target="_blank" rel="noopener noreferrer" title="Motherboard / VICE — surveillance &amp; power" data-icon="vice" data-name="Vice" data-accent="#7c3aed" style="--press-accent:#7c3aed;--press-glow:rgba(124,58,237,.3)">
-        <div class="press-card-icon" aria-hidden="true"></div>
-        <span class="press-card-name">Motherboard</span>
-        <span class="press-card-tag">Surveillance &amp; power</span>
-        <span class="press-card-link-hint"><i class="fas fa-arrow-up-right-from-square"></i></span>
-      </a>
-      <a class="press-card" role="listitem" href="https://restofworld.org/tag/technology/" target="_blank" rel="noopener noreferrer" title="Rest of World — global technology" data-icon="restofworld" data-name="Rest of World" data-accent="#0d9488" style="--press-accent:#0d9488;--press-glow:rgba(13,148,136,.3)">
-        <div class="press-card-icon" aria-hidden="true"></div>
-        <span class="press-card-name">Rest of World</span>
-        <span class="press-card-tag">Global tech impact</span>
-        <span class="press-card-link-hint"><i class="fas fa-arrow-up-right-from-square"></i></span>
-      </a>
-      <a class="press-card" role="listitem" href="https://privacyinternational.org/learn" target="_blank" rel="noopener noreferrer" title="Privacy International — learn &amp; advocate" data-icon="privacyinternational" data-name="Privacy International" data-accent="#1e40af" style="--press-accent:#1e40af;--press-glow:rgba(30,64,175,.32)">
-        <div class="press-card-icon" aria-hidden="true"></div>
-        <span class="press-card-name">Privacy International</span>
-        <span class="press-card-tag">Rights advocacy</span>
-        <span class="press-card-link-hint"><i class="fas fa-arrow-up-right-from-square"></i></span>
-      </a>
-      <a class="press-card" role="listitem" href="https://hn.algolia.com/?query=digital%20rights%20privacy&sort=byDate" target="_blank" rel="noopener noreferrer" title="Hacker News — digital rights discourse" data-icon="ycombinator" data-name="Hacker News" data-accent="#ff6600" style="--press-accent:#ff6600;--press-glow:rgba(255,102,0,.32)">
-        <div class="press-card-icon" aria-hidden="true"></div>
-        <span class="press-card-name">Hacker News</span>
-        <span class="press-card-tag">Builder discourse</span>
-        <span class="press-card-link-hint"><i class="fas fa-arrow-up-right-from-square"></i></span>
-      </a>
-    </div>
-    <div class="press-footer reveal">
-      <a href="/press.html" class="btn btn-ghost press-room-link"><i class="fas fa-newspaper"></i> Full press room &amp; assets</a>
-      <p class="press-disclaimer">Representative of the media landscape we engage — coverage type sought; not confirmed placements. <a href="mailto:hello@giveabit.io?subject=Sherpacarta%20Press" style="text-decoration:underline">Pitch us →</a></p>
-    </div>
-  </div>
-</section>
-
-<!-- ════════════════════════════════════════════════════════
      LANGUAGE GRID
 ════════════════════════════════════════════════════════ -->
 <section class="sc-home-parked section" style="background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border)" aria-labelledby="langs-heading">
@@ -921,26 +732,6 @@ setTimeout(kill,0);setTimeout(kill,500);}());
     <p class="reveal" style="color:var(--text2);font-size:.875rem;max-width:560px">The charter is authored and maintained in <strong>English</strong>. French Canada briefing is available. Other language chips mark <strong>community interest / future work</strong> — not full certified translations of all 114 articles.</p>
     <div class="lang-grid reveal" id="lang-grid" role="list"></div>
     <p style="font-size:.72rem;color:var(--text3);margin-top:1.25rem;font-family:var(--mono)">* Honest status: EN primary · FR briefing · remaining labels = roadmap, not complete locale packs.</p>
-  </div>
-</section>
-
-<!-- ════════════════════════════════════════════════════════
-     ADOPTION MAP — demo / illustrative (honest temp data)
-════════════════════════════════════════════════════════ -->
-<section class="sc-home-parked section map-section" aria-labelledby="map-heading">
-  <div class="section-max">
-    <div class="section-label"><span>Global Reach</span></div>
-    <h2 class="section-h2 reveal" id="map-heading">Adoption Heatmap</h2>
-    <p class="map-honest reveal">Demo preview — illustrative seeds for a <strong>worldwide</strong> movement. Not live global signup counts. Local signatures stay on-device; each national campaign (including Canada) keeps its own honest stats.</p>
-    <div class="map-container reveal" aria-label="Illustrative demo world map of early organizing interest">
-      <canvas id="map-canvas" width="900" height="360" aria-hidden="true"></canvas>
-      <div class="map-label">
-        <div class="map-badge">DEMO · TEMP</div>
-        <div class="map-stat" id="map-stat-main">12 focus regions</div>
-        <p id="map-stat-sub">Illustrative organizing interest · not verified totals</p>
-      </div>
-    </div>
-    <ul class="map-legend reveal" id="map-legend" aria-label="Demo region legend"></ul>
   </div>
 </section>
 
@@ -1034,7 +825,7 @@ setTimeout(kill,0);setTimeout(kill,500);}());
         <h3>Community</h3>
         <a href="#sign" onclick="document.getElementById('sign')?.scrollIntoView({behavior:'smooth'});return false">Sign the Charter</a>
         <a href="mailto:hello@giveabit.io?subject=Sherpacarta%20—%20Volunteer">Volunteer</a>
-        <a href="#orgs" onclick="document.getElementById('orgs')?.scrollIntoView({behavior:'smooth'});return false">Organizations</a>
+        <a href="/coalition.html">Organizations</a>
         <a href="/jurisdictions">Jurisdictions</a>
         <a href="/canada/">Canada offering</a>
         <a href="https://github.com/kitsboy/sherpacarta" target="_blank" rel="noopener">GitHub</a>
@@ -1044,6 +835,10 @@ setTimeout(kill,0);setTimeout(kill,500);}());
         <a href="/briefing.html">MP Briefing</a>
         <a href="/leave-behind.html">1-page leave-behind</a>
         <a href="/press-kit.html">Press Kit</a>
+        <a href="/press.html">Press room</a>
+        <a href="/calculator.html">Rights calculator</a>
+        <a href="/film.html">Films</a>
+        <a href="/map.html">Demo map</a>
         <a href="/jurisdictions">Jurisdictions</a>
         <a href="/treasury">Treasury</a>
         <a href="/status">Status</a>
@@ -1214,8 +1009,8 @@ setTimeout(kill,0);setTimeout(kill,500);}());
 <!-- Sign review lives at document level so position:fixed is not trapped by .reveal transforms -->
 <div id="sign-review" class="sign-review" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="sign-review-title" aria-describedby="sign-review-description"><div class="sign-review-card"><button type="button" class="sign-review-close" aria-label="Close review" title="Close review" onclick="cancelSignReview(event)"><i class="fas fa-xmark" aria-hidden="true"></i></button><div class="sign-review-step" aria-label="Step 1 of 2"><span class="is-current">01</span><i class="fas fa-arrow-right" aria-hidden="true"></i><span>02</span><b>Review</b></div><h3 id="sign-review-title">Review your commitment</h3><p id="sign-review-description">This will save the following details only on this device.</p><dl><dt>Name or pseudonym</dt><dd id="review-name"></dd><dt>Country / region</dt><dd id="review-country"></dd></dl><p class="sign-review-note"><i class="fas fa-shield-halved" aria-hidden="true"></i><span>This is a voluntary civic commitment, not legislation or identity verification. You can cancel before saving.</span></p><div class="sign-review-actions"><button type="button" class="btn btn-primary" id="sign-review-confirm" onclick="confirmSignCharter()"><i class="fas fa-signature" aria-hidden="true"></i> Confirm and sign</button><button type="button" class="btn btn-ghost" id="sign-review-cancel" onclick="cancelSignReview(event)"><i class="fas fa-arrow-left" aria-hidden="true"></i> Change details</button></div><p class="sign-review-local"><i class="fas fa-mobile-screen-button" aria-hidden="true"></i> Saved only on this device · nothing is published automatically</p></div></div>
 
-<script src="/js/sc-a11y.js?v=924" defer></script>
-<script src="/js/sc-petition-canada.js?v=924" defer></script>
+<script src="/js/sc-a11y.js?v=925" defer></script>
+<script src="/js/sc-petition-canada.js?v=925" defer></script>
 <script>
 (function () {
   function bust() {
@@ -1276,8 +1071,8 @@ setTimeout(kill,0);setTimeout(kill,500);}());
   }
 })();
 </script>
-<script src="/sc-core.js?v=924" defer></script>
-<script src="/sc-bundle.js?v=924" defer></script>
+<script src="/sc-core.js?v=925" defer></script>
+<script src="/sc-bundle.js?v=925" defer></script>
 <script>
   // Lazy-load QR only when a donate/QR action is first used
   document.addEventListener('click', function scLazyQR(e) {

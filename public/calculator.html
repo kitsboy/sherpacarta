@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rights Protection Calculator — SherpaCarta</title>
+<meta name="description" content="A local score for how your region, activity, and encryption change digital-rights exposure. Not a legal opinion.">
+<link rel="canonical" href="https://sherpacarta.org/calculator.html">
+<link rel="stylesheet" href="/sc-main.css?v=925">
+<link rel="stylesheet" href="/vendor/fontawesome/css/all.min.css?v=925">
+<script defer src="https://analytics.giveabit.io/script.js" data-website-id="9b6f05bf-286e-4b21-9094-1d675f9b4442"></script>
+<script defer src="/js/sc-analytics.js?v=925"></script>
+<script defer src="/js/sc-disclosure.js?v=925"></script>
+</head>
+<body>
+<header style="padding:1.1rem 1.5rem;border-bottom:1px solid var(--border)">
+  <a href="/" style="color:var(--em2);text-decoration:none;font-family:var(--mono);font-size:.78rem">← SherpaCarta</a>
+</header>
+<!-- ════════════════════════════════════════════════════════
+     RIGHTS CALCULATOR
+════════════════════════════════════════════════════════ -->
+<section class="section" style="background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border)" aria-labelledby="calc-heading">
+  <div class="section-max">
+    <div class="section-label"><span>Interactive Tool</span></div>
+    <h2 class="section-h2 reveal" id="calc-heading">Rights Protection Calculator</h2>
+    <p class="reveal" style="color:var(--text2);font-size:.875rem;max-width:480px">Assess your digital rights protection score based on your country and usage context.</p>
+    <div class="calc-grid reveal">
+      <div class="calc-card">
+        <div class="calc-label">Your Country / Region</div>
+        <select class="calc-select" id="calc-country" onchange="calcRights()" aria-label="Select country">
+          <option value="">Select region...</option>
+          <option value="eu">🇪🇺 European Union (GDPR)</option>
+          <option value="us">🇺🇸 United States</option>
+          <option value="uk">🇬🇧 United Kingdom</option>
+          <option value="cn">🇨🇳 China / PRC</option>
+          <option value="ru">🇷🇺 Russia</option>
+          <option value="ca">🇨🇦 Canada</option>
+          <option value="in">🇮🇳 India</option>
+          <option value="au">🇦🇺 Australia</option>
+          <option value="br">🇧🇷 Brazil</option>
+          <option value="ng">🇳🇬 Nigeria / Sub-Saharan Africa</option>
+          <option value="xx">⚠️ Authoritarian Regime</option>
+        </select>
+        <div class="calc-label">Primary Digital Activity</div>
+        <select class="calc-select" id="calc-use" onchange="calcRights()" aria-label="Select digital activity">
+          <option value="">Select activity...</option>
+          <option value="social">Social Media / Personal</option>
+          <option value="journalism">Journalism / Activism</option>
+          <option value="finance">Financial / Crypto</option>
+          <option value="business">Business / Enterprise</option>
+          <option value="medical">Health / Medical Data</option>
+          <option value="political">Political Expression</option>
+        </select>
+        <div class="calc-label">Encryption Level</div>
+        <select class="calc-select" id="calc-enc" onchange="calcRights()" aria-label="Select encryption level">
+          <option value="">Select encryption...</option>
+          <option value="none">None / Default apps</option>
+          <option value="basic">Basic (HTTPS only)</option>
+          <option value="e2e">End-to-end encrypted</option>
+          <option value="full">Full stack (VPN + E2E + local encrypt)</option>
+        </select>
+      </div>
+      <div class="calc-card" style="display:flex;flex-direction:column;justify-content:space-between">
+        <div>
+          <div class="calc-label">Protection Score</div>
+          <div class="calc-result">
+            <div id="calc-score" class="calc-score">—</div>
+            <div id="calc-verdict" class="calc-verdict">Select options to calculate your rights score</div>
+            <div class="rights-meter"><div id="rights-fill" class="rights-fill" style="width:0%"></div></div>
+          </div>
+        </div>
+        <div id="calc-recs" style="display:none;margin-top:1rem">
+          <div class="calc-label">SherpaCarta Recommends</div>
+          <div id="calc-recs-list" style="font-size:.75rem;color:var(--text2);line-height:2"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div id="toast-stack" aria-live="polite"></div>
+<script src="/sc-core.js?v=925" defer></script>
+</body>
+</html>

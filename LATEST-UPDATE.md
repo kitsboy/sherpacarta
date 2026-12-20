@@ -1,3 +1,5 @@
+- **2026-12-20** (THOR) — Homepage reads one article at a time. Press, the demo map, the calculator, the films, and the coalition seats each live on their own page. Particles stop when the hero leaves the screen. Stamps: SW **v9.14**, asset **v=925**.
+
 - **2026-12-20** (THOR) — The system mouse is visible again. The stylesheet had `cursor: none` on every page, and only the homepage drew a replacement, which also lagged. Particles stop while the tab is hidden. Stamps: SW **v9.13**, asset **v=924**.
 
 - **2026-12-20** (THOR) — Homepage no longer stacks a second Read → Sign → Verify bar, or a “30 seconds” line, on top of the new first step. Stamps: SW **v9.12**, asset **v=923**.

@@ -12,7 +12,7 @@ const checks = [
   ['external gate schema is present', gates.schema === 'sherpacarta.external-gates.v1'],
   ['all eleven external gates are recorded', required.every((id) => ids.has(id))],
   ['external gate records have no evidence claims', gates.gates.every((gate) => gate.evidence === null)],
-  ['demo map is explicitly labeled', fs.readFileSync('index.html', 'utf8').includes('DEMO') && fs.readFileSync('index.html', 'utf8').includes('illustrative')],
+  ['demo map is explicitly labeled', fs.readFileSync('public/map.html', 'utf8').includes('DEMO') && fs.readFileSync('public/map.html', 'utf8').includes('illustrative')],
   ['proof truth boundary remains present', source.includes('pending') && source.includes('Bitcoin')],
   ['disclosure asset is cached', fs.readFileSync('public/sw.js', 'utf8').includes('/js/sc-disclosure.js')],
 ];
