@@ -210,9 +210,9 @@
   // 15 — Signer count clarification
   feat(439, 'Signer count transparency label', () => {
     const label = document.querySelector('#signer-stat')?.nextElementSibling;
-    if (label) label.innerHTML = 'Movement momentum counter <span style="font-size:.55rem;opacity:.75">(local + illustrative seed)</span>';
+    if (label) label.textContent = 'On this device';
     const signNote = document.querySelector('#sign-count')?.parentElement?.querySelector('div:last-child');
-    if (signNote) signNote.innerHTML = 'signatories — includes local signatures + illustrative seed data';
+    if (signNote) signNote.textContent = 'signatures on this device — not a public total';
   });
 
   // 16 — Translation workflow link

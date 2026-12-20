@@ -34,12 +34,12 @@
 <meta name="author" content="SherpaCarta Global Movement">
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#030605">
-<link rel="icon" href="/favicon.svg?v=921" type="image/svg+xml">
-<link rel="icon" href="/favicon.png?v=921" type="image/png" sizes="48x48">
-<link rel="icon" href="/favicon-32.png?v=921" type="image/png" sizes="32x32">
-<link rel="icon" href="/brand-mark.png?v=921" type="image/png" sizes="any">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=921">
-<link rel="shortcut icon" href="/favicon.png?v=921">
+<link rel="icon" href="/favicon.svg?v=922" type="image/svg+xml">
+<link rel="icon" href="/favicon.png?v=922" type="image/png" sizes="48x48">
+<link rel="icon" href="/favicon-32.png?v=922" type="image/png" sizes="32x32">
+<link rel="icon" href="/brand-mark.png?v=922" type="image/png" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=922">
+<link rel="shortcut icon" href="/favicon.png?v=922">
 <link rel="canonical" href="https://sherpacarta.org/">
 <link rel="alternate" type="application/rss+xml" title="SherpaCarta" href="https://sherpacarta.org/feed.xml">
 <link rel="alternate" type="application/feed+json" title="SherpaCarta JSON" href="https://sherpacarta.org/feed.json">
@@ -112,18 +112,18 @@
 @font-face{font-family:'DM Mono';font-style:normal;font-weight:500;font-display:swap;src:url('/fonts/dmmono-500.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 .rss-chip{display:inline-flex;align-items:center;gap:4px;border:1px solid rgba(251,146,60,.45);background:rgba(251,146,60,.12);color:#fdba74;border-radius:999px;padding:1px 8px;font-size:10px;font-weight:700;text-decoration:none}
 </style>
-<link rel="stylesheet" href="/vendor/fontawesome/css/all.min.css?v=921">
+<link rel="stylesheet" href="/vendor/fontawesome/css/all.min.css?v=922">
 
-<link rel="stylesheet" href="/sc-main.css?v=921">
+<link rel="stylesheet" href="/sc-main.css?v=922">
 <!-- Suite ops analytics: first-party Umami (no third-party ads). -->
 <script defer src="https://analytics.giveabit.io/script.js" data-website-id="9b6f05bf-286e-4b21-9094-1d675f9b4442"></script>
-<script defer src="/js/sc-analytics.js?v=921"></script>
-<script defer src="/js/sc-top30.js?v=921"></script>
-<script defer src="/js/sc-next100.js?v=921"></script>
-<script defer src="/js/sc-disclosure.js?v=921"></script>
-<script defer src="/js/sc-route-ux.js?v=921"></script>
-<script defer src="/js/sc-rights-reader.js?v=921" data-reader-disabled="true"></script>
-<script defer src="/js/sc-reliability.js?v=921"></script>
+<script defer src="/js/sc-analytics.js?v=922"></script>
+<script defer src="/js/sc-top30.js?v=922"></script>
+<script defer src="/js/sc-next100.js?v=922"></script>
+<script defer src="/js/sc-disclosure.js?v=922"></script>
+<script defer src="/js/sc-route-ux.js?v=922"></script>
+<script defer src="/js/sc-rights-reader.js?v=922" data-reader-disabled="true"></script>
+<script defer src="/js/sc-reliability.js?v=922"></script>
 <script>
 /* kill-ambient: remove legacy Ambient control if present (stale SW / cache) */
 (function(){function kill(){var el=document.getElementById('audio-indicator');if(el)el.remove();}
@@ -229,15 +229,15 @@ setTimeout(kill,0);setTimeout(kill,500);}());
       <a class="nav-sheet-link" href="/archive.html"><i class="fas fa-clock-rotate-left" aria-hidden="true"></i> Version archive</a>
       <div class="nav-sheet-tools">
         <div class="lang-switcher-nav" title="Switch language">
-          <select id="nav-lang" onchange="switchNavLang(this.value)" aria-label="Select language">
-            <option value="en">🇬🇧 English</option>
-            <option value="zh">🇨🇳 中文</option>
-            <option value="es">🇪🇸 Español</option>
-            <option value="fr">🇫🇷 Français</option>
-            <option value="de">🇩🇪 Deutsch</option>
-            <option value="pt">🇧🇷 Português</option>
-            <option value="ar">🇸🇦 العربية</option>
-            <option value="sw">🇰🇪 Kiswahili</option>
+          <select id="nav-lang" onchange="switchNavLang(this.value)" aria-label="Select language" title="English is complete. Other languages cover part of the interface, not all 114 articles.">
+            <option value="en">English — complete</option>
+            <option value="zh">中文 — partial</option>
+            <option value="es">Español — partial</option>
+            <option value="fr">Français — partial</option>
+            <option value="de">Deutsch — partial</option>
+            <option value="pt">Português — partial</option>
+            <option value="ar">العربية — partial</option>
+            <option value="sw">Kiswahili — partial</option>
           </select>
         </div>
         <button type="button" class="btn btn-ghost" onclick="openCommandPalette()" aria-label="Open search"><i class="fas fa-search"></i> Search</button>
@@ -275,40 +275,32 @@ setTimeout(kill,0);setTimeout(kill,500);}());
       <span class="hero-kicker-live">Live</span>
     </p>
     <h1 class="hero-h1 text-balance" id="hero-heading">A <span class="accent">Magna Carta</span><br>for the Digital Age</h1>
-    <p class="hero-sub" id="hero-sub">Privacy as a fundamental human right. A living charter for every person on Earth — enforceable, editable, and evolving.</p>
+    <p class="hero-sub" id="hero-sub">114 digital rights. Read them. Sign on this device. This is not a law and not a parliamentary petition.</p>
     <div class="hero-proof" aria-label="Why sign">
       <span><i class="fas fa-check" aria-hidden="true"></i> 114 living articles</span>
-      <span><i class="fas fa-check" aria-hidden="true"></i> No ad trackers · <a href="/privacy">Privacy</a></span>
+      <span><i class="fas fa-check" aria-hidden="true"></i> No ad trackers</span>
       <span><i class="fas fa-check" aria-hidden="true"></i> Bitcoin-verifiable</span>
     </div>
-    <p class="hero-choice-label" id="hero-choice-label">What do you want to do?</p>
+    <p class="hero-choice-label" id="hero-choice-label">Start here</p>
     <div class="hero-ctas hero-choice" role="group" aria-labelledby="hero-choice-label">
+      <a class="hero-choice-card is-primary" href="#articles" id="cta-read-card" data-sc-track="hero_path_read">
+        <span class="hero-choice-kicker">First</span>
+        <strong><i class="fas fa-book-open" aria-hidden="true"></i> <span id="cta-charter-text">Read one article</span></strong>
+        <span class="hero-choice-note">The list is the full charter. One article is open.</span>
+      </a>
       <a class="hero-choice-card" href="#sign" id="cta-sign-card" data-sc-track="hero_path_local">
         <span class="hero-choice-kicker">Anywhere</span>
         <strong><i class="fas fa-signature" aria-hidden="true"></i> <span id="cta-sign-text">Sign locally</span></strong>
         <span class="hero-choice-note">A personal civic commitment. Stays on this device unless you choose to share.</span>
       </a>
-      <a class="hero-choice-card is-canada" href="/canada/sign" id="cta-canada-btn" data-sc-track="hero_path_canada">
-        <span class="hero-choice-kicker">Canada</span>
-        <strong><i class="fas fa-flag" aria-hidden="true"></i> Join the campaign</strong>
-        <span class="hero-choice-note">Public mandate for law change. Not a House of Commons e-petition — yet.</span>
-      </a>
     </div>
     <p class="hero-choice-more">
-      <button type="button" class="hero-choice-read" onclick="openCharterModal()"><i class="fas fa-scroll" aria-hidden="true"></i> <span id="cta-charter-text">Read the 114 articles</span></button>
+      <a href="/canada/sign">Canada: join the campaign</a>
+      <span class="hero-path-sep" aria-hidden="true">·</span>
+      <span>Not a House of Commons e-petition — yet.</span>
       <span class="hero-path-sep" aria-hidden="true">·</span>
       <a href="/jurisdictions">Other jurisdictions</a>
-      <span class="hero-path-sep" aria-hidden="true">·</span>
-      <a href="/start.html">Choose a role</a>
     </p>
-    <p class="hero-urgency"><strong>30 seconds</strong> · Local-first · CC0 · No account · Local sign ≠ Parliamentary petition</p>
-    <div class="journey-rail" aria-label="SherpaCarta journey">
-      <a class="journey-step is-current" href="#articles"><span>01</span><strong>Read</strong><small>114 articles</small></a>
-      <span class="journey-arrow" aria-hidden="true">→</span>
-      <a class="journey-step" href="#sign"><span>02</span><strong>Sign</strong><small>Your commitment</small></a>
-      <span class="journey-arrow" aria-hidden="true">→</span>
-      <a class="journey-step" href="/verify.html"><span>03</span><strong>Verify</strong><small>Bitcoin proof</small></a>
-    </div>
   </div>
   <div class="scroll-hint" aria-hidden="true">
     <i class="fas fa-chevron-down"></i>
@@ -317,7 +309,7 @@ setTimeout(kill,0);setTimeout(kill,500);}());
 </section>
 
 <!-- Share + channels — below first fold (not competing with hero) -->
-<div class="hero-meta-bar" aria-label="Share and channels">
+<div class="hero-meta-bar sc-home-parked" aria-label="Share and channels">
   <div class="hero-share" id="hero-share-strip"><button type="button" class="share-btn" data-sc-lazy="share"><i class="fas fa-share-nodes" aria-hidden="true"></i> Share</button></div>
   <div class="hero-share-official" role="group" aria-label="Official SherpaCarta channels">
     <a href="https://twitter.com/give_bit" class="social-official" target="_blank" rel="noopener" title="Twitter @give_bit"><i class="fab fa-x-twitter"></i> @give_bit</a>
@@ -332,28 +324,28 @@ setTimeout(kill,0);setTimeout(kill,500);}());
 <!-- TRUST BAR -->
 <div class="trust-bar" aria-hidden="true">
   <div class="trust-scroll" id="trust-scroll">
-    <div class="trust-item"><i class="fas fa-globe"></i> 8+ Languages</div>
+    <div class="trust-item"><i class="fas fa-globe"></i> English first</div>
     <div class="trust-item"><i class="fas fa-lock"></i> Privacy by Design</div>
     <div class="trust-item"><i class="fas fa-users"></i> Every Person on Earth</div>
     <div class="trust-item"><i class="fab fa-bitcoin"></i> Donation Powered</div>
     <div class="trust-item"><i class="fas fa-shield-halved"></i> 100% Open Source</div>
-    <div class="trust-item"><i class="fas fa-gavel"></i> Legally Grounded</div>
+    <div class="trust-item"><i class="fas fa-gavel"></i> Not yet law</div>
     <div class="trust-item"><i class="fas fa-earth-americas"></i> Global Movement</div>
     <div class="trust-item"><i class="fas fa-file-contract"></i> 114 Articles</div>
-    <div class="trust-item"><i class="fas fa-history"></i> Est. 1215 AD</div>
+    <div class="trust-item"><i class="fas fa-history"></i> Rights since 1215</div>
     <div class="trust-item"><i class="fas fa-pen-fancy"></i> Living Document</div>
     <div class="trust-item"><i class="fas fa-code"></i> Built in Public</div>
     <div class="trust-item"><i class="fas fa-certificate"></i> No VC Funding</div>
     <!-- duplicate for loop -->
-    <div class="trust-item"><i class="fas fa-globe"></i> 8+ Languages</div>
+    <div class="trust-item"><i class="fas fa-globe"></i> English first</div>
     <div class="trust-item"><i class="fas fa-lock"></i> Privacy by Design</div>
     <div class="trust-item"><i class="fas fa-users"></i> Every Person on Earth</div>
     <div class="trust-item"><i class="fab fa-bitcoin"></i> Donation Powered</div>
     <div class="trust-item"><i class="fas fa-shield-halved"></i> 100% Open Source</div>
-    <div class="trust-item"><i class="fas fa-gavel"></i> Legally Grounded</div>
+    <div class="trust-item"><i class="fas fa-gavel"></i> Not yet law</div>
     <div class="trust-item"><i class="fas fa-earth-americas"></i> Global Movement</div>
     <div class="trust-item"><i class="fas fa-file-contract"></i> 114 Articles</div>
-    <div class="trust-item"><i class="fas fa-history"></i> Est. 1215 AD</div>
+    <div class="trust-item"><i class="fas fa-history"></i> Rights since 1215</div>
     <div class="trust-item"><i class="fas fa-pen-fancy"></i> Living Document</div>
     <div class="trust-item"><i class="fas fa-code"></i> Built in Public</div>      <div class="trust-item"><i class="fas fa-certificate"></i> No VC Funding</div>
   </div>
@@ -394,9 +386,9 @@ setTimeout(kill,0);setTimeout(kill,500);}());
 
 <!-- STATS -->
 <div class="stats-strip" aria-label="Key statistics">
-  <div class="stat-block"><div class="stat-num" data-count="114">114</div><div class="stat-label">Charter Articles</div><div class="stat-note">Full text live</div></div>
-  <div class="stat-block"><div class="stat-num" data-count="811">811</div><div class="stat-label">Years of Rights History</div><div class="stat-note">1215 → 2026</div></div>
-  <div class="stat-block"><div class="stat-num" id="signer-stat" data-count="0">0</div><div class="stat-label">On This Device</div><div class="stat-note">Stays on this device</div></div>
+  <div class="stat-block"><div class="stat-num">114</div><div class="stat-label">Charter Articles</div><div class="stat-note">Full text live</div></div>
+  <div class="stat-block"><div class="stat-num">811</div><div class="stat-label">Years of Rights History</div><div class="stat-note">1215 → 2026</div></div>
+  <div class="stat-block"><div class="stat-num" id="signer-stat">0</div><div class="stat-label">On This Device</div><div class="stat-note">Stays on this device</div></div>
   <div class="stat-block"><div class="stat-num stat-num-cc0">CC0</div><div class="stat-label">Open &amp; Free Forever</div><div class="stat-note">No VC · No ads · No ad trackers</div></div>
 </div>
 
@@ -434,7 +426,7 @@ setTimeout(kill,0);setTimeout(kill,500);}());
 <!-- ════════════════════════════════════════════════════════
      PILLARS — international foundation first
 ════════════════════════════════════════════════════════ -->
-<section id="pillars" class="section" style="background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border)" aria-labelledby="pillars-heading">
+<section class="sc-home-parked" id="pillars" class="section" style="background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border)" aria-labelledby="pillars-heading">
   <div class="section-max">
     <div class="section-label"><span>The Foundation</span></div>
     <h2 class="section-h2 reveal" id="pillars-heading">Four Core Pillars<br><em class="mission-em">of Digital Human Rights — for every nation</em></h2>
@@ -470,7 +462,7 @@ setTimeout(kill,0);setTimeout(kill,500);}());
 <!-- ════════════════════════════════════════════════════════
      JURISDICTIONS — global first; Canada is a live offering
 ════════════════════════════════════════════════════════ -->
-<section id="canada-bc" class="section jurisdictions-home" style="background:var(--bg);border-bottom:1px solid var(--border)" aria-labelledby="challenge-heading">
+<section class="sc-home-parked" id="canada-bc" class="section jurisdictions-home" style="background:var(--bg);border-bottom:1px solid var(--border)" aria-labelledby="challenge-heading">
   <div class="section-max reveal">
     <div class="section-label"><span>Worldwide · Jurisdictions</span></div>
     <h2 class="section-h2" id="challenge-heading">One charter.<br>Many legal paths.<br><em class="mission-em">Canada is live today — UK, EU, and more are next</em></h2>
@@ -528,7 +520,7 @@ setTimeout(kill,0);setTimeout(kill,500);}());
 <!-- ════════════════════════════════════════════════════════
      QUOTE ROTATOR (Feature 32)
 ════════════════════════════════════════════════════════ -->
-<section class="quote-section" aria-label="Inspirational quotes">
+<section class="sc-home-parked quote-section" aria-label="Inspirational quotes">
   <div class="section-max" style="text-align:center">
     <div id="quote-display">
       <div id="quote-text">"Privacy is not something that I'm merely entitled to, it's an absolute prerequisite."</div>
@@ -548,8 +540,8 @@ setTimeout(kill,0);setTimeout(kill,500);}());
 <section class="section" id="articles" aria-labelledby="articles-heading">
   <div class="section-max">
     <div class="section-label"><span>Interactive Charter</span></div>
-    <h2 class="section-h2 reveal" id="articles-heading">Browse Key Articles</h2>
-    <p class="reveal" style="color:var(--text2);font-size:.875rem;max-width:520px">Click any article to read, sign, share, or stamp. These are living documents.</p>
+    <h2 class="section-h2 reveal" id="articles-heading">Read one article</h2>
+    <p class="reveal" style="color:var(--text2);font-size:.875rem;max-width:520px">The list is the full charter. One article stays open. When you are ready, sign on this device.</p>
     <div class="articles-layout reveal">
       <div class="articles-sidebar" id="articles-sidebar" role="tablist" aria-label="Charter articles"></div>
       <div class="articles-main" id="articles-main" aria-live="polite"></div>
@@ -557,10 +549,12 @@ setTimeout(kill,0);setTimeout(kill,500);}());
   </div>
 </section>
 
+<p class="home-next">Next: <a href="#sign">sign on this device</a> · <a href="/canada/sign">Canada campaign</a> · <a href="/jurisdictions">other countries</a> · <a href="/press.html">press</a></p>
+
 <!-- ════════════════════════════════════════════════════════
      TIMELINE
 ════════════════════════════════════════════════════════ -->
-<section class="section" style="background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border)" aria-labelledby="timeline-heading">
+<section class="sc-home-parked section" style="background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border)" aria-labelledby="timeline-heading">
   <div class="section-max">
     <div class="section-label"><span>Historical Context</span></div>
     <h2 class="section-h2 reveal" id="timeline-heading">From 1215 to 2026</h2>
@@ -577,7 +571,7 @@ setTimeout(kill,0);setTimeout(kill,500);}());
 <!-- ════════════════════════════════════════════════════════
      COMPARISON TABLE
 ════════════════════════════════════════════════════════ -->
-<section class="section" aria-labelledby="compare-heading">
+<section class="sc-home-parked section" aria-labelledby="compare-heading">
   <div class="section-max">
     <div class="section-label"><span>Comparative Analysis</span></div>
     <h2 class="section-h2 reveal" id="compare-heading">1215 vs 2011 vs 2026</h2>
@@ -587,7 +581,7 @@ setTimeout(kill,0);setTimeout(kill,500);}());
       <div class="cmp-row" role="row"><div class="cmp-cell" role="gridcell">Due Process</div><div class="cmp-cell cmp-yes" role="gridcell">✓ Yes</div><div class="cmp-cell cmp-yes" role="gridcell">✓ Yes</div><div class="cmp-cell cmp-yes" role="gridcell">✓ Extended</div></div>
       <div class="cmp-row" role="row"><div class="cmp-cell" role="gridcell">Freedom of Expression</div><div class="cmp-cell cmp-no" role="gridcell">✗ No</div><div class="cmp-cell cmp-yes" role="gridcell">✓ Yes</div><div class="cmp-cell cmp-yes" role="gridcell">✓ Digital + Physical</div></div>
       <div class="cmp-row" role="row"><div class="cmp-cell" role="gridcell">Data Sovereignty</div><div class="cmp-cell cmp-no" role="gridcell">✗ No</div><div class="cmp-cell cmp-part" role="gridcell">~ Partial</div><div class="cmp-cell cmp-yes" role="gridcell">✓ Full Rights</div></div>
-      <div class="cmp-row" role="row"><div class="cmp-cell" role="gridcell">Internet as Right</div><div class="cmp-cell cmp-no" role="gridcell">✗ No</div><div class="cmp-cell cmp-yes" role="gridcell">✓ Yes</div><div class="cmp-cell cmp-yes" role="gridcell">✓ Enforceable</div></div>
+      <div class="cmp-row" role="row"><div class="cmp-cell" role="gridcell">Internet as Right</div><div class="cmp-cell cmp-no" role="gridcell">✗ No</div><div class="cmp-cell cmp-yes" role="gridcell">✓ Yes</div><div class="cmp-cell cmp-yes" role="gridcell">Charter aim, not law</div></div>
       <div class="cmp-row" role="row"><div class="cmp-cell" role="gridcell">Privacy from Surveillance</div><div class="cmp-cell cmp-no" role="gridcell">✗ No</div><div class="cmp-cell cmp-part" role="gridcell">~ Limited</div><div class="cmp-cell cmp-yes" role="gridcell">✓ Absolute</div></div>
       <div class="cmp-row" role="row"><div class="cmp-cell" role="gridcell">AI / Algorithmic Rights</div><div class="cmp-cell cmp-no" role="gridcell">✗ No</div><div class="cmp-cell cmp-no" role="gridcell">✗ No</div><div class="cmp-cell cmp-yes" role="gridcell">✓ Living charter</div></div>
       <div class="cmp-row" role="row"><div class="cmp-cell" role="gridcell">Right to Be Forgotten</div><div class="cmp-cell cmp-no" role="gridcell">✗ No</div><div class="cmp-cell cmp-no" role="gridcell">✗ No</div><div class="cmp-cell cmp-yes" role="gridcell">✓ Article 47</div></div>
@@ -601,7 +595,7 @@ setTimeout(kill,0);setTimeout(kill,500);}());
 <!-- ════════════════════════════════════════════════════════
      RIGHTS CALCULATOR
 ════════════════════════════════════════════════════════ -->
-<section class="section" style="background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border)" aria-labelledby="calc-heading">
+<section class="sc-home-parked section" style="background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border)" aria-labelledby="calc-heading">
   <div class="section-max">
     <div class="section-label"><span>Interactive Tool</span></div>
     <h2 class="section-h2 reveal" id="calc-heading">Rights Protection Calculator</h2>
@@ -663,7 +657,7 @@ setTimeout(kill,0);setTimeout(kill,500);}());
 <!-- ════════════════════════════════════════════════════════
      VIDEO — official 2-min film + companion HRF feature
 ════════════════════════════════════════════════════════ -->
-<section class="section" id="film" aria-labelledby="video-heading">
+<section class="sc-home-parked section" id="film" aria-labelledby="video-heading">
   <div class="section-max">
     <div class="section-label"><span>Watch</span></div>
     <h2 class="section-h2 reveal" id="video-heading">SherpaCarta films<br><em class="mission-em">A first invitation for the digital age</em></h2>
@@ -691,7 +685,7 @@ setTimeout(kill,0);setTimeout(kill,500);}());
 <!-- ════════════════════════════════════════════════════════
      ORGANIZATIONS (Feature 33)
 ════════════════════════════════════════════════════════ -->
-<section id="orgs" class="section" style="background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border)" aria-labelledby="orgs-heading">
+<section class="sc-home-parked" id="orgs" class="section" style="background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border)" aria-labelledby="orgs-heading">
   <div class="section-max">
     <div class="section-label"><span>Coalition</span></div>
     <h2 class="section-h2 reveal" id="orgs-heading">Build the Coalition<br><em class="mission-em">We Seek Your Endorsement</em></h2>
@@ -761,7 +755,7 @@ setTimeout(kill,0);setTimeout(kill,500);}());
     <div class="sign-section reveal" id="sign-panel" aria-describedby="sign-flow-status">
       <div style="display:flex;align-items:baseline;gap:1rem;margin-bottom:.4rem;flex-wrap:wrap">
         <div class="sign-count" id="sign-count">0</div>
-        <div style="font-size:.83rem;color:var(--text2)">signatures on this device · join the movement</div>
+        <div style="font-size:.83rem;color:var(--text2)">signatures on this device — not a public total</div>
       </div>
       <p style="font-size:.85rem;color:var(--em2);margin-bottom:1rem;max-width:520px;line-height:1.65">Your name becomes a moral commitment — private by default, shareable if you choose. <strong style="color:var(--text)">No account. No email required. No surveillance.</strong></p>
       <div class="trust-callout" role="note"><i class="fas fa-shield-halved" aria-hidden="true"></i><div><strong>Before you sign</strong><span>This is a civic commitment, not legislation. Your signature stays in this browser unless you choose an optional public action. Review your details before submitting.</span></div></div>
@@ -847,7 +841,7 @@ setTimeout(kill,0);setTimeout(kill,500);}());
 <!-- ════════════════════════════════════════════════════════
      PRESS (Feature 36) — centered media grid
 ════════════════════════════════════════════════════════ -->
-<section class="section press-section" aria-labelledby="press-heading">
+<section class="sc-home-parked section press-section" aria-labelledby="press-heading">
   <div class="section-max press-section-inner">
     <div class="press-header reveal">
       <div class="section-label" style="justify-content:center"><span>Media &amp; Discourse</span></div>
@@ -920,7 +914,7 @@ setTimeout(kill,0);setTimeout(kill,500);}());
 <!-- ════════════════════════════════════════════════════════
      LANGUAGE GRID
 ════════════════════════════════════════════════════════ -->
-<section class="section" style="background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border)" aria-labelledby="langs-heading">
+<section class="sc-home-parked section" style="background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border)" aria-labelledby="langs-heading">
   <div class="section-max">
     <div class="section-label"><span>Global Access</span></div>
     <h2 class="section-h2 reveal" id="langs-heading">Language roadmap</h2>
@@ -933,7 +927,7 @@ setTimeout(kill,0);setTimeout(kill,500);}());
 <!-- ════════════════════════════════════════════════════════
      ADOPTION MAP — demo / illustrative (honest temp data)
 ════════════════════════════════════════════════════════ -->
-<section class="section map-section" aria-labelledby="map-heading">
+<section class="sc-home-parked section map-section" aria-labelledby="map-heading">
   <div class="section-max">
     <div class="section-label"><span>Global Reach</span></div>
     <h2 class="section-h2 reveal" id="map-heading">Adoption Heatmap</h2>
@@ -1220,8 +1214,8 @@ setTimeout(kill,0);setTimeout(kill,500);}());
 <!-- Sign review lives at document level so position:fixed is not trapped by .reveal transforms -->
 <div id="sign-review" class="sign-review" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="sign-review-title" aria-describedby="sign-review-description"><div class="sign-review-card"><button type="button" class="sign-review-close" aria-label="Close review" title="Close review" onclick="cancelSignReview(event)"><i class="fas fa-xmark" aria-hidden="true"></i></button><div class="sign-review-step" aria-label="Step 1 of 2"><span class="is-current">01</span><i class="fas fa-arrow-right" aria-hidden="true"></i><span>02</span><b>Review</b></div><h3 id="sign-review-title">Review your commitment</h3><p id="sign-review-description">This will save the following details only on this device.</p><dl><dt>Name or pseudonym</dt><dd id="review-name"></dd><dt>Country / region</dt><dd id="review-country"></dd></dl><p class="sign-review-note"><i class="fas fa-shield-halved" aria-hidden="true"></i><span>This is a voluntary civic commitment, not legislation or identity verification. You can cancel before saving.</span></p><div class="sign-review-actions"><button type="button" class="btn btn-primary" id="sign-review-confirm" onclick="confirmSignCharter()"><i class="fas fa-signature" aria-hidden="true"></i> Confirm and sign</button><button type="button" class="btn btn-ghost" id="sign-review-cancel" onclick="cancelSignReview(event)"><i class="fas fa-arrow-left" aria-hidden="true"></i> Change details</button></div><p class="sign-review-local"><i class="fas fa-mobile-screen-button" aria-hidden="true"></i> Saved only on this device · nothing is published automatically</p></div></div>
 
-<script src="/js/sc-a11y.js?v=921" defer></script>
-<script src="/js/sc-petition-canada.js?v=921" defer></script>
+<script src="/js/sc-a11y.js?v=922" defer></script>
+<script src="/js/sc-petition-canada.js?v=922" defer></script>
 <script>
 (function () {
   function bust() {
@@ -1282,8 +1276,8 @@ setTimeout(kill,0);setTimeout(kill,500);}());
   }
 })();
 </script>
-<script src="/sc-core.js?v=921" defer></script>
-<script src="/sc-bundle.js?v=921" defer></script>
+<script src="/sc-core.js?v=922" defer></script>
+<script src="/sc-bundle.js?v=922" defer></script>
 <script>
   // Lazy-load QR only when a donate/QR action is first used
   document.addEventListener('click', function scLazyQR(e) {

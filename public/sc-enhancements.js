@@ -568,7 +568,12 @@
       const a = arts[day % arts.length];
       const box = document.createElement('div');
       box.className = 'art-of-day';
-      box.innerHTML = `<div class="section-label"><span>Article of the Day</span></div><h3>${a.num}: ${a.title}</h3><p>${a.body.replace(/<[^>]+>/g, '').slice(0, 180)}…</p><button type="button" class="btn btn-ghost" onclick="openCharterModal();setTimeout(()=>filterCharter('${a.num}'),500)">Read full →</button>`;
+      const esc = (s) => String(s || '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+      const plain = String(a.body || '').replace(/<br\s*\/?>/gi, ' ').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+      const cut = plain.search(/\.\s/);
+      const sentence = (cut > 40 && cut < 420) ? plain.slice(0, cut + 1) : (plain.length > 420 ? plain.slice(0, 400).replace(/\s+\S*$/, '') + '.' : plain);
+      const num = String(a.num || '').replace(/[^A-Za-z0-9.]/g, '');
+      box.innerHTML = `<div class="section-label"><span>Article of the Day</span></div><h3>${esc(a.num)}: ${esc(a.title)}</h3><p>${esc(sentence)}</p><a class="btn btn-ghost" href="#articles" onclick="if(window.jumpToArticle){event.preventDefault();window.jumpToArticle('${num}');document.getElementById('articles')?.scrollIntoView({behavior:'smooth',block:'start'});}">Read this article</a>`;
       const pillars = $('pillars');
       if (pillars) pillars.before(box);
     }

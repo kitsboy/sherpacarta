@@ -5015,3 +5015,9 @@ body.high-contrast .explore-handle{
 @media print{
   #a11y-chip,.a11y-toolbar,.section-dots,.explore-handle{display:none!important}
 }
+
+/* Homepage: one path. Parked sections stay in the source for their own pages. */
+.sc-home-parked{display:none!important}
+.hero-choice-card.is-primary{border-color:var(--em);background:linear-gradient(160deg,rgba(16,185,129,.22),rgba(3,10,8,.9))}
+.home-next{max-width:720px;margin:0 auto;padding:1.1rem 1.25rem 0;font-size:.9rem;line-height:1.6;color:var(--text2)}
+.home-next a{color:var(--em2)}

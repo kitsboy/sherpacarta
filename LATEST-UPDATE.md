@@ -1,4 +1,6 @@
-# sherpacarta — Last Updated 2026-11-11 by Sherpa (THOR weekly guide refresh)
+# sherpacarta — Last Updated 2026-12-20 homepage comprehension
+
+- **2026-12-20** (THOR) — Homepage tells one story. First screen: read one article, sign on this device, Canada as a text link that is not a House of Commons e-petition. Ticker no longer says the charter is law or that eight languages are done. Stat numbers stay 114 and 811 (no count-up). On-device count cannot stick on NaN, and it is not labeled as seed data. Press, demo map, calculator, offline films, empty coalition, and the long Canada block stay in the source and are off the first path. Cache stamps: SW **v9.11**, asset **v=922**.
 
 - **2026-10-27 `d3e94bb`** (Sherpa, weekly guide refresh) — docs-only: this commit logged
   `538ab52` into LATEST-UPDATE (the deploy log had been one release behind HEAD). No JS/CSS

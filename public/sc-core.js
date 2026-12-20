@@ -193,36 +193,36 @@ if(state.theme==='light' && localStorage.getItem('sc_theme_manual')==='1'){
 const TRANSLATIONS = {
   en: {
     heroH1: 'A <span class="accent">Magna Carta</span><br>for the Digital Age',
-    heroSub: 'Privacy as a Fundamental Human Right. A living charter for every person on Earth — enforceable, editable, and evolving.',
-    ctaCharter: 'Read the 114 articles',
+    heroSub: '114 digital rights. Read them. Sign on this device. This is not a law and not a parliamentary petition.',
+    ctaCharter: 'Read one article',
     ctaSign: 'Sign locally',
     langName: '🇬🇧 English',
   },
   zh: {
     heroH1: '数字时代的<span class="accent">大宪章</span>',
-    heroSub: '隐私权是基本人权。一份为全球每一个人制定的活文件——可执行、可编辑、持续演进。',
-    ctaCharter: '阅读 114 条款',
+    heroSub: '114 项数字权利。先阅读，再在本设备上签署。这不是法律，也不是议会请愿。',
+    ctaCharter: '阅读一篇',
     ctaSign: '本地签署',
     langName: '🇨🇳 中文',
   },
   es: {
     heroH1: 'Una <span class="accent">Carta Magna</span><br>para la Era Digital',
-    heroSub: 'La privacidad como derecho humano fundamental. Una carta viva para cada persona en la Tierra — aplicable, editable y en evolución.',
-    ctaCharter: 'Leer los 114 artículos',
+    heroSub: '114 derechos digitales. Léelos. Firma en este dispositivo. Esto no es una ley ni una petición parlamentaria.',
+    ctaCharter: 'Leer un artículo',
     ctaSign: 'Firmar en este dispositivo',
     langName: '🇪🇸 Español',
   },
   ar: {
     heroH1: 'الماغنا كارتا<br>للعصر <span class="accent">الرقمي</span>',
-    heroSub: 'الخصوصية حق إنساني أساسي. ميثاق حيّ لكل إنسان على وجه الأرض — قابل للتطبيق والتعديل والتطور.',
-    ctaCharter: 'اقرأ المواد الـ114',
+    heroSub: '١١٤ حقًا رقميًا. اقرأ. وقّع على هذا الجهاز. هذا ليس قانونًا وليس عريضة برلمانية.',
+    ctaCharter: 'اقرأ مادة',
     ctaSign: 'وقّع محلياً',
     langName: '🇸🇦 العربية',
   },
   fr: {
     heroH1: 'Une <span class="accent">Magna Carta</span><br>pour l\'Ère Numérique',
-    heroSub: 'La vie privée comme droit humain fondamental. Une charte vivante pour chaque personne sur Terre — applicable, modifiable et en évolution.',
-    ctaCharter: 'Lire les 114 articles',
+    heroSub: '114 droits numériques. Lisez-les. Signez sur cet appareil. Ce n’est pas une loi et ce n’est pas une pétition parlementaire.',
+    ctaCharter: 'Lire un article',
     ctaSign: 'Signer localement',
     langName: '🇫🇷 Français',
   },
@@ -1548,7 +1548,8 @@ document.addEventListener('DOMContentLoaded',()=>setTimeout(scForceNearbyReveals
 // COUNT-UP
 // ═══════════════════════════════════════════════════════════
 function animateCount(el){
-  const target=parseInt(el.dataset.count);
+  const target=parseInt(el.dataset.count,10);
+  if(!Number.isFinite(target)) return;
   const dur=2000,step=target/(dur/16);let cur=0;
   const t=setInterval(()=>{cur=Math.min(cur+step,target);el.textContent=Math.floor(cur).toLocaleString();if(cur>=target)clearInterval(t);},16);
 }
@@ -2082,9 +2083,10 @@ function buildSigners(){
       });
     }
   }
-  const countEl=document.getElementById('sign-count');if(countEl)countEl.textContent=state.signCount.toLocaleString();
-  const lc=document.getElementById('live-counter');if(lc)lc.textContent=state.signCount.toLocaleString();
-  const ss=document.getElementById('signer-stat');if(ss){ss.textContent=state.signCount.toLocaleString();ss.dataset.count='';}
+  const shown=Number.isFinite(state.signCount)?state.signCount:0;
+  const countEl=document.getElementById('sign-count');if(countEl)countEl.textContent=shown.toLocaleString();
+  const lc=document.getElementById('live-counter');if(lc)lc.textContent=shown.toLocaleString();
+  const ss=document.getElementById('signer-stat');if(ss){ss.textContent=shown.toLocaleString();delete ss.dataset.count;}
 }
 
 let signCharterBusy=false;
