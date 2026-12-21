@@ -1,4 +1,4 @@
-const CACHE = 'sherpacarta-v9.14';
+const CACHE = 'sherpacarta-v9.15';
 const ASSETS = [
   '/', '/index.html', '/changelog.html', '/comparison.html', '/press.html', '/press-kit.html',
   '/briefing.html', '/briefing-fr.html', '/leave-behind.html',
@@ -76,6 +76,12 @@ self.addEventListener('fetch', (e) => {
     return;
   }
 
+  // The worker script must not be served from its own cache.
+  if (url.pathname === '/sw.js') {
+    e.respondWith(fetch(e.request));
+    return;
+  }
+
   // HTML / navigation: network-first so deploys stick
   if (isDocumentRequest(e.request) || url.pathname.endsWith('.html') || url.pathname === '/') {
     e.respondWith(
@@ -92,7 +98,22 @@ self.addEventListener('fetch', (e) => {
     return;
   }
 
-  // Static assets: cache-first, revalidate in background
+  // Versioned CSS and JS: the ?v= stamp is a new URL, and the network answer wins.
+  // A cached copy is only the fallback when the network fails.
+  if (url.searchParams.has('v') && /\.(css|js)$/.test(url.pathname)) {
+    e.respondWith(
+      fetch(e.request).then((res) => {
+        if (cacheable(e.request, res)) {
+          const clone = res.clone();
+          caches.open(CACHE).then((c) => c.put(e.request, clone));
+        }
+        return res;
+      }).catch(() => caches.match(e.request))
+    );
+    return;
+  }
+
+  // Other static files (fonts, images): cache-first, refresh in the background
   e.respondWith(
     caches.match(e.request).then((cached) => {
       const network = fetch(e.request).then((res) => {

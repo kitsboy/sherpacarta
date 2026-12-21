@@ -170,7 +170,7 @@ const state = {
     return Number.isFinite(stored) ? stored : signers.length;
   })(),
   theme: localStorage.getItem('sc_theme')||'dark',
-  lang: localStorage.getItem('sc_lang')||'en',
+  lang: 'en',
   readingAloud: false,
   utterance: null,
   quoteIndex: 0,
@@ -229,13 +229,22 @@ const TRANSLATIONS = {
 };
 
 function switchNavLang(lang) {
-  state.lang = lang;
-  localStorage.setItem('sc_lang', lang);
-  applyTranslation(lang);
+  if (lang === 'fr-briefing') {
+    location.assign('/briefing-fr.html');
+    return;
+  }
+  // This page is English. Partial overlays are not offered.
+  state.lang = 'en';
+  try { localStorage.setItem('sc_lang', 'en'); } catch (_) {}
+  const sel = document.getElementById('nav-lang');
+  if (sel && sel.value !== 'en') sel.value = 'en';
+  document.documentElement.lang = 'en';
+  document.documentElement.dir = 'ltr';
 }
 
 function applyTranslation(lang) {
-  const t = TRANSLATIONS[lang];
+  if (lang !== 'en') return;
+  const t = TRANSLATIONS.en;
   if(!t) return;
   const h1 = document.getElementById('hero-heading');
   const sub = document.getElementById('hero-sub');
@@ -253,12 +262,17 @@ function applyTranslation(lang) {
 // Apply saved or URL language on load
 window.addEventListener('DOMContentLoaded', () => {
   const urlLang = new URLSearchParams(window.location.search).get('lang');
-  const lang = (urlLang && TRANSLATIONS[urlLang]) ? urlLang : state.lang;
-  if(lang !== 'en') {
-    state.lang = lang;
-    document.getElementById('nav-lang').value = lang;
-    applyTranslation(lang);
+  if (urlLang === 'fr-briefing') {
+    location.replace('/briefing-fr.html');
+    return;
   }
+  if (urlLang) {
+    const url = new URL(location.href);
+    url.searchParams.delete('lang');
+    history.replaceState({}, '', url.pathname + url.search + url.hash);
+  }
+  document.documentElement.lang = 'en';
+  document.documentElement.dir = 'ltr';
   document.getElementById('cta-sign-card')?.addEventListener('click', (event) => {
     const sign = document.getElementById('sign');
     if (!sign) return;
@@ -3010,12 +3024,7 @@ document.addEventListener('DOMContentLoaded',()=>{
     so.observe(ss);
   }
 
-  // Apply saved lang
-  if(state.lang!=='en'){
-    const sel=document.getElementById('nav-lang');
-    if(sel)sel.value=state.lang;
-    applyTranslation(state.lang);
-  }
+  try { localStorage.setItem('sc_lang', 'en'); } catch (_) {}
 
   // iOS/Android keyboard: keep the sign fields above the bottom nav
   if(window.visualViewport){

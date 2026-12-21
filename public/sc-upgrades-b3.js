@@ -176,7 +176,7 @@
 
   feat(481, 'SW update banner', () => {
     if (!('serviceWorker' in navigator)) return;
-    navigator.serviceWorker.register('/sw.js').catch(() => {});
+    navigator.serviceWorker.register('/sw.js', { updateViaCache: 'none' }).catch(() => {});
     navigator.serviceWorker.addEventListener('controllerchange', () => {
       if (sessionStorage.getItem('sc_sw_reload')) return;
       const bar = document.createElement('div');

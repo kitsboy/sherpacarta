@@ -1,3 +1,5 @@
+- **2026-12-21** (THOR) — The language menu offers English, plus the French briefing as its own page. Partial translations are no longer applied to the homepage. Versioned CSS and JS come from the network when it is up, so a new stamp wins on the next visit. Stamps: SW **v9.15**, asset **v=926**.
+
 - **2026-12-20** (THOR) — Homepage reads one article at a time. Press, the demo map, the calculator, the films, and the coalition seats each live on their own page. Particles stop when the hero leaves the screen. Stamps: SW **v9.14**, asset **v=925**.
 
 - **2026-12-20** (THOR) — The system mouse is visible again. The stylesheet had `cursor: none` on every page, and only the homepage drew a replacement, which also lagged. Particles stop while the tab is hidden. Stamps: SW **v9.13**, asset **v=924**.
