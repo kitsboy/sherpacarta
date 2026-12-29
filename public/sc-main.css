@@ -5030,3 +5030,6 @@ input,textarea,[contenteditable="true"]{cursor:text!important}
 #cursor,#cursor-ring{display:none!important}
 
 .sc-disclosure-note{color:var(--text2);background:rgba(255,255,255,.03);border-bottom:1px solid var(--border)}
+
+/* touch targets: inline footer/legal links get >=24px hit height (WCAG 2.5.8) */
+.legal-links a,.footer-col a{display:inline-flex;align-items:center;min-height:24px;min-width:24px;padding-inline:2px}

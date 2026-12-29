@@ -1,0 +1,19 @@
+{
+  "document": "SherpaCarta \u2014 The Global Digital Magna Carta",
+  "filename": "sherpacarta-charter.txt",
+  "hash": "1221d748778836eedb59b67494b956ffef3a315ec89706126fbfb5cbd6ab09e5",
+  "hashAlgorithm": "SHA-256",
+  "hashOf": "https://sherpacarta.org/charter.txt",
+  "verifyWith": "curl -s https://sherpacarta.org/charter.txt | sha256sum",
+  "provider": "Satohash (OpenTimestamps)",
+  "stampId": "307e2f8a-b1ea-407d-adb8-a338430a916a",
+  "status": "pending",
+  "createdAt": "2026-12-29T19:34:29Z",
+  "confirmedAt": null,
+  "bitcoinBlockHeight": null,
+  "verifyUrl": "https://satohash.io/verify/307e2f8a-b1ea-407d-adb8-a338430a916a",
+  "apiUrl": "https://api.satohash.io/api/stamps/307e2f8a-b1ea-407d-adb8-a338430a916a",
+  "otsDownload": "https://api.satohash.io/api/stamps/307e2f8a-b1ea-407d-adb8-a338430a916a?download=true",
+  "otsFile": "/data/charter.txt.ots",
+  "note": "Pending is not confirmed. Do not present this as Bitcoin-confirmed until Satohash reports status=confirmed with a block height."
+}

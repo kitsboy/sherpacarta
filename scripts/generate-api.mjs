@@ -78,6 +78,14 @@ writeFileSync(join(apiDir, 'charter.json'), JSON.stringify({
   articles,
 }, null, 2));
 
+let stampInfo = null;
+try {
+  const sPath = join(root, 'public/data/charter-stamp.json');
+  if (existsSync(sPath)) {
+    const st = JSON.parse(readFileSync(sPath, 'utf8'));
+    if (st.hash === hash) stampInfo = { stampId: st.stampId, stampStatus: st.status, stampVerifyUrl: st.verifyUrl, stampConfirmedAt: st.confirmedAt || null, stampBlockHeight: st.bitcoinBlockHeight || null };
+  }
+} catch { stampInfo = null; }
 writeFileSync(join(apiDir, 'hash.json'), JSON.stringify({
   algorithm: 'SHA-256',
   hash,
@@ -88,6 +96,7 @@ writeFileSync(join(apiDir, 'hash.json'), JSON.stringify({
   articleCount: articles.length,
   canonicalPreview: plain.slice(0, 200) + '…',
   stampUrl: 'https://satohash.io/stamp?ref=sherpacarta',
+  ...(stampInfo || {}),
   updated: new Date().toISOString(),
 }, null, 2));
 
