@@ -5028,3 +5028,5 @@ html,body,body *{cursor:auto!important}
 a,button,[role="button"],summary,label,select,.btn,.cta-main,.cta-sec{cursor:pointer!important}
 input,textarea,[contenteditable="true"]{cursor:text!important}
 #cursor,#cursor-ring{display:none!important}
+
+.sc-disclosure-note{color:var(--text2);background:rgba(255,255,255,.03);border-bottom:1px solid var(--border)}

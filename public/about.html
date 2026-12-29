@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>About SherpaCarta — who runs it, how it is funded, how to check us</title>
+<meta name="description" content="SherpaCarta is a living charter of 114 digital human rights articles. No legal entity yet. Volunteer-run, Bitcoin-funded. How to check the text, the proof and the people.">
+<link rel="canonical" href="https://sherpacarta.org/about">
+<link rel="stylesheet" href="/fonts/fonts.css?v=927"><link rel="stylesheet" href="/vendor/fontawesome/css/all.min.css?v=927"><link rel="stylesheet" href="/sc-main.css?v=927">
+<script defer src="https://analytics.giveabit.io/script.js" data-website-id="9b6f05bf-286e-4b21-9094-1d675f9b4442"></script>
+<script defer src="/js/sc-analytics.js?v=927"></script>
+<style>
+.pg{max-width:820px;margin:0 auto;padding:clamp(2rem,7vw,5rem) 1.25rem 4rem;line-height:1.75}
+.pg-top{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-bottom:3rem}
+.pg-brand{font:700 1.4rem var(--serif);color:var(--text);text-decoration:none} .pg-brand span{color:var(--em)}
+.pg h1{font:700 clamp(2.4rem,6vw,3.6rem)/1.05 var(--serif);margin:.4rem 0 1rem}
+.pg .kicker{font:.68rem var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--em2)}
+.pg h2{font:700 1.35rem var(--serif);margin:2rem 0 .5rem}
+.pg p,.pg li{color:var(--text2);font-size:.95rem}
+.pg p{margin:.6rem 0}
+.pg ul{margin:.6rem 0 .6rem 1.2rem}
+.pg a{color:var(--em2)}
+.pg .box{border:1px solid var(--border);border-radius:14px;padding:1.1rem 1.25rem;background:var(--bg2);margin:1.25rem 0}
+.pg dl{margin:1rem 0} .pg dt{font:.72rem var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--text3);margin-top:1rem} .pg dd{margin:.25rem 0 0;color:var(--text2);font-size:.95rem}
+.pg details{border:1px solid var(--border);border-radius:12px;padding:.9rem 1.1rem;margin:.6rem 0;background:var(--bg2)}
+.pg summary{cursor:pointer;font-weight:600;color:var(--text);list-style:none;display:flex;justify-content:space-between;gap:1rem}
+.pg summary::after{content:"+";color:var(--em2);font-family:var(--mono)}
+.pg details[open] summary::after{content:"\2212"}
+.pg details p{margin:.6rem 0 0}
+.pg-foot{margin-top:3rem;padding-top:1.25rem;border-top:1px solid var(--border);font:.75rem var(--mono);color:var(--text3)}
+.pg-foot a{color:var(--text2)} .pg-foot a+a{margin-left:.9rem}
+@media(min-width:900px){.pg{max-width:900px}}
+</style>
+</head>
+<body>
+<main class="pg">
+<header class="pg-top"><a class="pg-brand" href="/">Sherpa<span>Carta</span></a><a class="btn btn-ghost" href="/">Home</a></header>
+<!-- ═══ ABOUT ═══ -->
+<span class="kicker">About</span>
+<h1>What SherpaCarta is — and what it is not</h1>
+<p>SherpaCarta is a <strong>living charter of 114 digital human rights articles</strong>. It sets out what a person should be able to expect online — privacy, data sovereignty, freedom of expression, universal access, and algorithmic rights — in plain language anyone can read. It is a moral and civic declaration, written to be inherited: free for anyone to copy, translate, fork, amend, or cite.</p>
+
+<div class="box"><strong>Not law.</strong> SherpaCarta is not a treaty, a statute, or legal advice. It does not claim a court, a government, or a corporation has endorsed it. Nothing here is legal advice to anyone.</div>
+
+<h2>Who is behind it</h2>
+<p>SherpaCarta is run by <a href="https://giveabit.io" target="_blank" rel="noopener">Give A Bit</a>, a small independent group that builds Bitcoin-native tools. It is volunteer-built and volunteer-run. <strong>There is no legal entity yet</strong> — no company, foundation, or registered charity stands behind this site today. Nothing here should be read as an institutional guarantee or an endorsement.</p>
+<p>Contact on any matter: <a href="mailto:hello@giveabit.io">hello@giveabit.io</a>. Press and research: see the <a href="/press.html">press room</a> and the <a href="/press-kit.html">press kit</a>.</p>
+
+<h2>How it is funded</h2>
+<p>Exclusively by voluntary Bitcoin donations. No venture capital, no advertising, no government grants, no sponsorships. Every address is public and spends are public on-chain: see the <a href="/treasury">treasury</a> and the machine-readable <a href="/data/wallets.json">wallet registry</a>.</p>
+
+<h2>How to check us</h2>
+<dl>
+  <dt>Charter text</dt><dd><a href="/charter.txt">/charter.txt</a> — the downloadable canonical document. Its SHA-256 is printed at the bottom of every page and served at <a href="/api/v1/hash.json">/api/v1/hash.json</a>. Reproduce it yourself: <code>sha256sum charter.txt</code>.</dd>
+  <dt>Bitcoin proof</dt><dd><a href="/verify">/verify</a> asks Bitcoin directly whether a fingerprint is anchored. A stamp that is pending is not confirmed, and we say so.</dd>
+  <dt>Live status</dt><dd><a href="/status">/status</a> and <a href="/metrics.json">/metrics.json</a> report what is up, what is pending, and what is third-party.</dd>
+  <dt>Source</dt><dd><a href="https://github.com/kitsboy/sherpacarta" target="_blank" rel="noopener">github.com/kitsboy/sherpacarta</a> — this site is its own repository.</dd>
+</dl>
+
+<h2>How to take part</h2>
+<ul>
+  <li><a href="/">Read one article and sign on this device</a> — no account, no server, nothing leaves your browser unless you publish it.</li>
+  <li><a href="/canada/">Canada campaign</a> — the first law-change beachhead, and the limits of what it claims.</li>
+  <li><a href="/coalition.html">Coalition</a> — open seats for NGOs, universities, newsrooms, and municipalities.</li>
+  <li><a href="/amendments">Amendments</a> — how the text is meant to change, and who decides.</li>
+  <li><a href="/support">Support and contact</a> — where each kind of request goes.</li>
+</ul>
+<p class="pg-foot">
+  <a href="/about">About</a><a href="/faq">FAQ</a><a href="/verify">Verify</a><a href="/treasury">Treasury</a><a href="/status">Status</a><a href="/privacy">Privacy</a><a href="/support">Support</a>
+  <br>SherpaCarta · CC0 public domain · no legal entity yet · a Give A Bit project · hello@giveabit.io
+</p>
+</main>
+</body></html>

@@ -194,11 +194,9 @@
     const lf = document.querySelector('.legal-footer');
     if (lf) lf.insertBefore(el, lf.firstChild);
     window.updateHashFooter = async function () {
-      if (typeof getCharterPlainText !== 'function') return;
-      const text = getCharterPlainText();
-      const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
-      const hash = Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
-      el.innerHTML = `<span class="hash-label">CHARTER SHA-256</span> <code class="hash-val" title="Click to copy">${hash.slice(0, 16)}…${hash.slice(-8)}</code> <button type="button" class="hash-stamp-btn" onclick="stampCharterOnBitcoin()"><i class="fas fa-stamp"></i> Stamp</button>`;
+      if (typeof window.charterCanonicalHash !== 'function') return;
+      const hash = await window.charterCanonicalHash();
+      el.innerHTML = `<span class="hash-label">CHARTER.TXT SHA-256</span> <code class="hash-val" title="SHA-256 of /charter.txt — verify with: sha256sum charter.txt · click to copy">${hash.slice(0, 16)}…${hash.slice(-8)}</code> <button type="button" class="hash-stamp-btn" onclick="stampCharterOnBitcoin()"><i class="fas fa-stamp"></i> Stamp</button>`;
       el.querySelector('.hash-val')?.addEventListener('click', () => {
         navigator.clipboard.writeText(hash);
         toast('Full charter hash copied', 'success');
@@ -552,7 +550,7 @@
 
   feat(38, 'Press kit download txt', () => {
     window.downloadPressKit = function () {
-      const kit = `SHERPACARTA PRESS KIT\n\nBoilerplate:\nSherpaCarta is a global civic movement publishing a living charter of digital human rights. 114 articles. CC0. Bitcoin-funded. No ad trackers or tracking cookies.\n\nSite: https://sherpacarta.org\nEmail: hello@giveabit.io (subject: Sherpacarta)\nBitcoin: ${window.SHERPA_WALLETS?.btc || ''}\nX: @give_bit\nNostr NIP-05: sherpa@giveabit.io\nGitHub: https://github.com/kitsboy/sherpacarta\nBuilt by: https://giveabit.io\n\nKey facts: 114 articles, 811 years of rights tradition, Canada/BC Challenge launch market.`;
+      const kit = `SHERPACARTA PRESS KIT\n\nBoilerplate:\nSherpaCarta is a global civic movement publishing a living charter of digital human rights. 114 articles. CC0. Bitcoin-funded. No ad trackers or tracking cookies.\n\nSite: https://sherpacarta.org\nEmail: hello@giveabit.io (subject: Sherpacarta)\nBitcoin: ${window.SHERPA_WALLETS?.btc || ''}\nX: @give_bit\nNostr NIP-05: sherpa@sherpacarta.org\nGitHub: https://github.com/kitsboy/sherpacarta\nBuilt by: https://giveabit.io\n\nKey facts: 114 articles, 811 years of rights tradition, Canada/BC Challenge launch market.`;
       const blob = new Blob([kit], { type: 'text/plain' });
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
@@ -972,46 +970,8 @@
 
   // ═══ GROUP 4: Polish + marketing (76-100) ════════════════
 
-  feat(76, 'JSON-LD Organization', () => {
-    const s = document.createElement('script');
-    s.type = 'application/ld+json';
-    s.textContent = JSON.stringify({
-      '@context': 'https://schema.org',
-      '@type': 'Organization',
-      name: 'SherpaCarta Global Movement',
-      url: 'https://sherpacarta.org',
-      sameAs: ['https://twitter.com/SherpaCarta', 'https://github.com/kitsboy/sherpacarta', 'https://giveabit.io']
-    });
-    document.head.appendChild(s);
-  });
 
-  feat(77, 'Breadcrumb schema', () => {
-    const s = document.createElement('script');
-    s.type = 'application/ld+json';
-    s.textContent = JSON.stringify({
-      '@context': 'https://schema.org',
-      '@type': 'BreadcrumbList',
-      itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://sherpacarta.org' },
-        { '@type': 'ListItem', position: 2, name: 'Charter', item: 'https://sherpacarta.org/#mission' }
-      ]
-    });
-    document.head.appendChild(s);
-  });
 
-  feat(78, 'CreativeWork schema', () => {
-    const s = document.createElement('script');
-    s.type = 'application/ld+json';
-    s.textContent = JSON.stringify({
-      '@context': 'https://schema.org',
-      '@type': 'CreativeWork',
-      name: 'SherpaCarta v2.0',
-      description: 'Global Digital Magna Carta — 114 articles',
-      license: 'https://creativecommons.org/publicdomain/zero/1.0/',
-      datePublished: '2026-01-01'
-    });
-    document.head.appendChild(s);
-  });
 
   feat(79, 'Pulse CTA animation', () => {
     document.querySelectorAll('.cta-main').forEach((el) => el.classList.add('pulse-cta'));
@@ -1106,9 +1066,8 @@
 
   feat(94, 'Copy Satohash link', () => {
     window.copySatohashLink = async function () {
-      if (typeof getCharterPlainText !== 'function') return;
-      const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(getCharterPlainText()));
-      const hash = Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+      if (typeof window.charterCanonicalHash !== 'function') return;
+      const hash = await window.charterCanonicalHash();
       navigator.clipboard.writeText(
         (typeof window.satohashStampGuideUrl === 'function'
           ? window.satohashStampGuideUrl(hash, { ref: 'sherpacarta', label: 'SherpaCarta+charter' })

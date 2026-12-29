@@ -9,10 +9,10 @@
     "_@sherpacarta.org",
     "sherpa@giveabit.io"
   ],
-  "nip05Ops": "kimi@sherpacarta.org",
+  "nip05Ops": "sherpa@sherpacarta.org",
   "nip05OpsAliases": [
-    "kimi@sherpacarta.org",
-    "kimi@giveabit.io"
+    "sherpa@sherpacarta.org",
+    "sherpa@giveabit.io"
   ],
   "nip05Status": "live",
   "nip05PublishedAt": "2026-08-11",
@@ -22,7 +22,7 @@
   "pubkeyHex": "7db5119f154648c8a93ef15ea86b25f5f89328c2e8e039537092758d787d72fd",
   "opsPubkeyHex": "076fbd672795bfba1f905084bbe05dcee4937aa1db995c2f87d616ea0f73f8d4",
   "displayName": "Sherpa (SherpaCarta guide)",
-  "about": "Public product guide for SherpaCarta — charter, Canada campaign, treasury. Not suite ops (that is kimi@). Automated replies when THOR bot is live.",
+  "about": "Public product guide for SherpaCarta — charter, Canada campaign, treasury. Product identity only. Automated replies when THOR bot is live.",
   "tags": ["sherpacarta", "digitalrights", "giveabit"],
   "relays": [
     "wss://relay.damus.io",
@@ -32,7 +32,7 @@
   ],
   "nip65": {
     "kind": 10002,
-    "note": "Recommended outbox list for sherpa/kimi. Publish from key holders via NIP-07 or THOR bot. Site may fetch kind 10002 for discovery.",
+    "note": "Recommended outbox list for sherpa. Publish from key holders via NIP-07 or THOR bot. Site may fetch kind 10002 for discovery.",
     "recommendedTags": [
       ["r", "wss://relay.damus.io"],
       ["r", "wss://nos.lol"],

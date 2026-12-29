@@ -6,7 +6,7 @@ import { fileURLToPath } from 'url';
 import { createHash } from 'crypto';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const BUILD = '20260707-687';
+const BUILD = '20261229-812';
 
 function extractCharter() {
   const jsonPath = join(root, 'data/charter.json');
@@ -61,7 +61,10 @@ CHARTER.forEach((ch) => {
 });
 
 const plain = articles.map((a) => `${a.num}: ${a.title}`).join('\n');
-const hash = createHash('sha256').update(plain).digest('hex');
+// Canonical document hash = SHA-256 of the downloadable /charter.txt bytes.
+// Reproduce: curl -s https://sherpacarta.org/charter.txt | sha256sum
+const charterTxt = readFileSync(join(root, 'public/charter.txt'));
+const hash = createHash('sha256').update(charterTxt).digest('hex');
 
 const apiDir = join(root, 'public/api/v1');
 const articlesDir = join(apiDir, 'articles');
@@ -78,7 +81,11 @@ writeFileSync(join(apiDir, 'charter.json'), JSON.stringify({
 writeFileSync(join(apiDir, 'hash.json'), JSON.stringify({
   algorithm: 'SHA-256',
   hash,
+  hashOf: 'charter.txt',
+  canonicalUrl: 'https://sherpacarta.org/charter.txt',
+  verifyWith: 'sha256sum charter.txt',
   build: BUILD,
+  articleCount: articles.length,
   canonicalPreview: plain.slice(0, 200) + '…',
   stampUrl: 'https://satohash.io/stamp?ref=sherpacarta',
   updated: new Date().toISOString(),

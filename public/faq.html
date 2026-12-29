@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FAQ — SherpaCarta</title>
+<meta name="description" content="Answers to common questions about SherpaCarta: is it law, who wrote it, how signing works, how it is funded, and how to verify the text.">
+<link rel="canonical" href="https://sherpacarta.org/faq">
+<link rel="stylesheet" href="/fonts/fonts.css?v=927"><link rel="stylesheet" href="/vendor/fontawesome/css/all.min.css?v=927"><link rel="stylesheet" href="/sc-main.css?v=927">
+<script defer src="https://analytics.giveabit.io/script.js" data-website-id="9b6f05bf-286e-4b21-9094-1d675f9b4442"></script>
+<script defer src="/js/sc-analytics.js?v=927"></script>
+<style>
+.pg{max-width:820px;margin:0 auto;padding:clamp(2rem,7vw,5rem) 1.25rem 4rem;line-height:1.75}
+.pg-top{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-bottom:3rem}
+.pg-brand{font:700 1.4rem var(--serif);color:var(--text);text-decoration:none} .pg-brand span{color:var(--em)}
+.pg h1{font:700 clamp(2.4rem,6vw,3.6rem)/1.05 var(--serif);margin:.4rem 0 1rem}
+.pg .kicker{font:.68rem var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--em2)}
+.pg h2{font:700 1.35rem var(--serif);margin:2rem 0 .5rem}
+.pg p,.pg li{color:var(--text2);font-size:.95rem}
+.pg p{margin:.6rem 0}
+.pg ul{margin:.6rem 0 .6rem 1.2rem}
+.pg a{color:var(--em2)}
+.pg .box{border:1px solid var(--border);border-radius:14px;padding:1.1rem 1.25rem;background:var(--bg2);margin:1.25rem 0}
+.pg dl{margin:1rem 0} .pg dt{font:.72rem var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--text3);margin-top:1rem} .pg dd{margin:.25rem 0 0;color:var(--text2);font-size:.95rem}
+.pg details{border:1px solid var(--border);border-radius:12px;padding:.9rem 1.1rem;margin:.6rem 0;background:var(--bg2)}
+.pg summary{cursor:pointer;font-weight:600;color:var(--text);list-style:none;display:flex;justify-content:space-between;gap:1rem}
+.pg summary::after{content:"+";color:var(--em2);font-family:var(--mono)}
+.pg details[open] summary::after{content:"\2212"}
+.pg details p{margin:.6rem 0 0}
+.pg-foot{margin-top:3rem;padding-top:1.25rem;border-top:1px solid var(--border);font:.75rem var(--mono);color:var(--text3)}
+.pg-foot a{color:var(--text2)} .pg-foot a+a{margin-left:.9rem}
+@media(min-width:900px){.pg{max-width:900px}}
+</style>
+</head>
+<body>
+<main class="pg">
+<header class="pg-top"><a class="pg-brand" href="/">Sherpa<span>Carta</span></a><a class="btn btn-ghost" href="/">Home</a></header>
+<!-- ═══ FAQ ═══ -->
+<span class="kicker">Questions</span>
+<h1>Frequently asked questions</h1>
+<p>Short, plain answers. If a claim is not yet proven, it says so.</p>
+<details><summary>Is SherpaCarta legally binding?</summary><p>SherpaCarta is not (yet) a treaty or legislation. It is a moral, civic, and political document — like the Magna Carta was for decades before it became enforceable law. The power of SherpaCarta lies in its global adoption: the more organizations, governments, and citizens sign and act on it, the more it shapes legislation, court decisions, and corporate policy. Rights begin as declarations.</p></details>
+<details><summary>Who wrote SherpaCarta?</summary><p>SherpaCarta synthesizes four primary sources: the 1215 Magna Carta, the 2011 Icelandic Constitutional Bill (the world's first crowdsourced constitution), the Universal Declaration of Human Rights, and original articles proposed by contributors from the Give A Bit community. It is a living document — anyone can propose amendments, and independent legal review is planned before adoption.</p></details>
+<details><summary>How does signing work?</summary><p>Signing SherpaCarta is a public moral commitment — a declaration that you believe in and will advocate for these digital rights. On this site, signatures are stored only in your browser (local-first) unless you optionally publish via Nostr. The Canada campaign may sync a privacy-preserving receipt hash to our campaign counter. You can use your real name, a pseudonym, or stay private. Every signature strengthens the movement's legitimacy.</p></details>
+<details><summary>How is SherpaCarta funded?</summary><p>SherpaCarta is funded entirely by voluntary Bitcoin donations from citizens who believe privacy is a birthright. We accept no venture capital, government grants, corporate sponsorship, or advertising revenue. All donations are published on-chain. We operate through volunteer labor, in public, with no salaries or corporate backing.</p></details>
+<details><summary>How can I propose an amendment?</summary><p>Any signatory may propose an amendment. Proposals are submitted to the public deliberation forum and debated openly. Before any amendment is adopted it would require broad signatory agreement and independent legal review — and no amendment may reduce existing protections. Rights only expand, never contract.</p></details>
+<details><summary>What about AI and the rights in Article 61?</summary><p>Article 61 establishes the Right to Algorithmic Transparency — you have the right to a plain-language explanation of any automated decision that significantly affects your life. This covers AI hiring tools, credit scoring, content recommendation, insurance pricing, and law enforcement risk assessment. Article 62 makes algorithmic discrimination illegal regardless of intent.</p></details>
+<details><summary>Is SherpaCarta free to use, copy, and translate?</summary><p>Yes. Everything is published under CC0 1.0 Universal (public domain). Copy, translate, fork, and adapt freely — the only ask in the licence is that changes expand rights, never restrict them.</p></details>
+<details><summary>How do I check the charter has not changed?</summary><p>Every page prints the SHA-256 of /charter.txt. Download <a href="/charter.txt">charter.txt</a>, run <code>sha256sum charter.txt</code>, and compare it with the hash at the bottom of this page or at <a href="/api/v1/hash.json">/api/v1/hash.json</a>. The same fingerprint can be checked against Bitcoin at <a href="/verify">/verify</a>.</p></details>
+<details><summary>Who is behind SherpaCarta, and is there a company?</summary><p>SherpaCarta is run by Give A Bit, a small independent group. There is no legal entity yet — no company, foundation, or charity. See <a href="/about">About</a>.</p></details>
+<details><summary>Does signing my name on this site make it public?</summary><p>No. Signing on this device is stored only in your browser. Only the Canada campaign page sends a commitment to a counter, and only when you choose to submit it there. Nothing is published to a public list automatically.</p></details>
+<p style="margin-top:1.5rem"><a href="/about">About SherpaCarta</a> · <a href="/support">Contact</a> · <a href="/verify">Verify a proof</a></p>
+<p class="pg-foot">
+  <a href="/about">About</a><a href="/faq">FAQ</a><a href="/verify">Verify</a><a href="/treasury">Treasury</a><a href="/status">Status</a><a href="/privacy">Privacy</a><a href="/support">Support</a>
+  <br>SherpaCarta · CC0 public domain · no legal entity yet · a Give A Bit project · hello@giveabit.io
+</p>
+</main>
+</body></html>

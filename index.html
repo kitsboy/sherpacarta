@@ -44,13 +44,6 @@
 <link rel="alternate" type="application/rss+xml" title="SherpaCarta" href="https://sherpacarta.org/feed.xml">
 <link rel="alternate" type="application/feed+json" title="SherpaCarta JSON" href="https://sherpacarta.org/feed.json">
 <link rel="alternate" hreflang="en" href="https://sherpacarta.org/">
-<link rel="alternate" hreflang="es" href="https://sherpacarta.org/?lang=es">
-<link rel="alternate" hreflang="fr" href="https://sherpacarta.org/?lang=fr">
-<link rel="alternate" hreflang="de" href="https://sherpacarta.org/?lang=de">
-<link rel="alternate" hreflang="zh" href="https://sherpacarta.org/?lang=zh">
-<link rel="alternate" hreflang="pt" href="https://sherpacarta.org/?lang=pt">
-<link rel="alternate" hreflang="sw" href="https://sherpacarta.org/?lang=sw">
-<link rel="alternate" hreflang="ar" href="https://sherpacarta.org/?lang=ar">
 <link rel="alternate" hreflang="x-default" href="https://sherpacarta.org/">
 
 <!-- ═══ STRUCTURED DATA (JSON-LD) ═════════════════════════ -->
@@ -94,6 +87,33 @@
     {"@type":"Question","name":"How does signing work?","acceptedAnswer":{"@type":"Answer","text":"Signing is a public moral commitment stored locally in your browser. Connect Nostr to publish your signature or amendments to the public deliberation layer."}},
     {"@type":"Question","name":"How is SherpaCarta funded?","acceptedAnswer":{"@type":"Answer","text":"Exclusively by voluntary Bitcoin donations. No venture capital, government grants, or advertising."}}
   ]
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CreativeWork",
+  "name": "SherpaCarta — The Global Digital Magna Carta",
+  "url": "https://sherpacarta.org/charter.txt",
+  "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "author": { "@type": "Organization", "name": "Give A Bit", "url": "https://giveabit.io" },
+  "publisher": { "@type": "Organization", "name": "SherpaCarta Global Movement", "url": "https://sherpacarta.org" },
+  "about": ["Digital rights", "Privacy", "Data sovereignty", "Freedom of expression"],
+  "inLanguage": "en",
+  "encodingFormat": "text/plain",
+  "version": "2.0"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "SherpaCarta Global Movement",
+  "url": "https://sherpacarta.org",
+  "logo": "https://sherpacarta.org/brand-mark.png",
+  "sameAs": ["https://x.com/hashtag/Sherpacarta", "https://github.com/kitsboy/sherpacarta", "https://giveabit.io"],
+  "parentOrganization": { "@type": "Organization", "name": "Give A Bit", "url": "https://giveabit.io" }
 }
 </script>
 
@@ -216,7 +236,7 @@ setTimeout(kill,0);setTimeout(kill,500);}());
     <div class="nav-actions" id="nav-menu">
       <div class="nav-sheet-head">
         <span class="nav-sheet-kicker">Navigate</span>
-        <span class="sc-build-badge" title="Product build">BUILD 811</span>
+        <span class="sc-build-badge" title="Product build">BUILD 812</span>
       </div>
       <button type="button" class="nav-sheet-link" onclick="openCharterModal()"><i class="fas fa-scroll" aria-hidden="true"></i> Full Charter</button>
       <a class="nav-sheet-link" href="/jurisdictions"><i class="fas fa-globe" aria-hidden="true"></i> Jurisdictions worldwide</a>
@@ -600,7 +620,7 @@ setTimeout(kill,0);setTimeout(kill,500);}());
       </div>
       <div class="faq-item">
         <button type="button" class="faq-q" id="faq-q-2" aria-expanded="false" aria-controls="faq-a-2" onclick="toggleFaq(this)">Who wrote SherpaCarta? <i class="fas fa-chevron-down" aria-hidden="true"></i></button>
-        <div class="faq-a" id="faq-a-2" role="region" aria-labelledby="faq-q-2">SherpaCarta synthesizes three primary sources: the 1215 Magna Carta, the 2011 Icelandic Constitutional Bill (the world's first crowdsourced constitution), the Universal Declaration of Human Rights, and original articles proposed by contributors from the Give A Bit community. It is a living document — anyone can propose amendments, and independent legal review is planned before adoption.</div>
+        <div class="faq-a" id="faq-a-2" role="region" aria-labelledby="faq-q-2">SherpaCarta synthesizes four primary sources: the 1215 Magna Carta, the 2011 Icelandic Constitutional Bill (the world's first crowdsourced constitution), the Universal Declaration of Human Rights, and original articles proposed by contributors from the Give A Bit community. It is a living document — anyone can propose amendments, and independent legal review is planned before adoption.</div>
       </div>
       <div class="faq-item">
         <button type="button" class="faq-q" id="faq-q-3" aria-expanded="false" aria-controls="faq-a-3" onclick="toggleFaq(this)">How does signing work? <i class="fas fa-chevron-down" aria-hidden="true"></i></button>
@@ -716,18 +736,7 @@ setTimeout(kill,0);setTimeout(kill,500);}());
   </div>
 </section>
 
-<!-- ════════════════════════════════════════════════════════
-     LANGUAGE GRID
-════════════════════════════════════════════════════════ -->
-<section class="sc-home-parked section" style="background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border)" aria-labelledby="langs-heading">
-  <div class="section-max">
-    <div class="section-label"><span>Global Access</span></div>
-    <h2 class="section-h2 reveal" id="langs-heading">Language roadmap</h2>
-    <p class="reveal" style="color:var(--text2);font-size:.875rem;max-width:560px">The charter is authored and maintained in <strong>English</strong>. French Canada briefing is available. Other language chips mark <strong>community interest / future work</strong> — not full certified translations of all 114 articles.</p>
-    <div class="lang-grid reveal" id="lang-grid" role="list"></div>
-    <p style="font-size:.72rem;color:var(--text3);margin-top:1.25rem;font-family:var(--mono)">* Honest status: EN primary · FR briefing · remaining labels = roadmap, not complete locale packs.</p>
-  </div>
-</section>
+
 
 <!-- ════════════════════════════════════════════════════════
      DONATION
@@ -896,6 +905,8 @@ setTimeout(kill,0);setTimeout(kill,500);}());
           <span class="parent-tagline">A Give A Bit project</span>
         </a>
         <div class="legal-links">
+          <a href="/about">About</a>
+          <a href="/faq">FAQ</a>
           <a href="/privacy">Privacy</a>
           <a href="/feed.xml" class="rss-chip" title="Subscribe via RSS" aria-label="Subscribe via RSS"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.18 17.82a2.18 2.18 0 1 0 0 4.36 2.18 2.18 0 0 0 0-4.36zM4 4.44v3.6C12.9 8.04 20 15.1 20 24h3.6C23.6 14.6 13.4 4.44 4 4.44zM4 10.1v3.6c5.7 0 10.3 4.6 10.3 10.3h3.6C17.9 14.9 9.1 10.1 4 10.1z"/></svg> RSS</a>
           <a href="/terms">Terms</a>

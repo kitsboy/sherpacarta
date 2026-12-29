@@ -1,7 +1,7 @@
 /* TEAM */
 Parent: Give A Bit — https://giveabit.io
 Contact: hello@giveabit.io
-Nostr: kimi@giveabit.io
+Nostr: sherpa@sherpacarta.org
 Twitter: @give_bit
 GitHub: https://github.com/kitsboy/sherpacarta
 

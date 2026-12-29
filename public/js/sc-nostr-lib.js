@@ -18,7 +18,7 @@
 
   /** Product guide (primary for sherpacarta.org NIP-05 `_` / sherpa / sherpacarta) */
   var SHERPA_HEX = '7db5119f154648c8a93ef15ea86b25f5f89328c2e8e039537092758d787d72fd';
-  /** Suite ops (kimi@) — same hex as giveabit.io */
+  /** NIP-05 aliases shown on the site (product identity) */
   var KIMI_HEX = '076fbd672795bfba1f905084bbe05dcee4937aa1db995c2f87d616ea0f73f8d4';
 
   function uniq(arr) {
@@ -322,9 +322,9 @@
     SHERPA_HEX: SHERPA_HEX,
     KIMI_HEX: KIMI_HEX,
     NIP05_PRODUCT: 'sherpa@sherpacarta.org',
-    NIP05_OPS: 'kimi@sherpacarta.org',
+    NIP05_OPS: 'sherpa@sherpacarta.org',
     NIP05_PRODUCT_GIVEABIT: 'sherpa@giveabit.io',
-    NIP05_OPS_GIVEABIT: 'kimi@giveabit.io',
+    NIP05_OPS_GIVEABIT: 'sherpa@giveabit.io',
     getRelays: getRelays,
     publishEvent: publishEvent,
     publishToOneRelay: publishToOneRelay,

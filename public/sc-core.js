@@ -137,12 +137,12 @@ const CONTACT_SUBJECT = 'Sherpacarta';
 /**
  * Product guide NIP-05 — prefer sherpacarta.org (local NIP-05 live).
  * giveabit.io aliases remain valid (parent brand).
- * Ops: kimi@ — same hex as giveabit.
+ * Ops alias resolves to the same product guide identity.
  */
 const NOSTR_NIP05 = 'sherpa@sherpacarta.org';
-const NOSTR_NIP05_OPS = 'kimi@sherpacarta.org';
+const NOSTR_NIP05_OPS = 'sherpa@sherpacarta.org';
 const NOSTR_NIP05_LEGACY = 'sherpa@giveabit.io';
-const NOSTR_NIP05_OPS_LEGACY = 'kimi@giveabit.io';
+const NOSTR_NIP05_OPS_LEGACY = 'sherpa@giveabit.io';
 const NOSTR_SHERPA_NPUB = 'npub10k63r8c4geyv32f77902s6e97hufx2xzarsrj5msjf6c67rawt7sf0rm57';
 const NOSTR_SHERPA_HEX = '7db5119f154648c8a93ef15ea86b25f5f89328c2e8e039537092758d787d72fd';
 const NOSTR_KIMI_HEX = '076fbd672795bfba1f905084bbe05dcee4937aa1db995c2f87d616ea0f73f8d4';
@@ -2239,7 +2239,7 @@ function closeCharterModal(){
   document.body.style.overflow='';
   if(state.readingAloud){window.speechSynthesis.cancel();state.readingAloud=false;updateVoiceBtn();}
 }
-document.getElementById('charter-modal').addEventListener('click',e=>{if(e.target===document.getElementById('charter-modal'))closeCharterModal();});
+const __charterModal=document.getElementById('charter-modal');if(__charterModal)__charterModal.addEventListener('click',e=>{if(e.target===__charterModal)closeCharterModal();});
 
 function buildFullCharter(){
   const container=document.getElementById('charter-content');
@@ -2277,15 +2277,23 @@ function saveCharterDraft(){
   toast('Draft saved locally. Rights may only expand (Art. 114).','success');
 }
 
+async function charterCanonicalHash(){
+  const res = await fetch('/charter.txt', { cache: 'no-store' });
+  if (!res.ok) throw new Error('charter.txt unavailable');
+  const bytes = await res.arrayBuffer();
+  const buf = await crypto.subtle.digest('SHA-256', bytes);
+  return Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join('');
+}
+window.charterCanonicalHash = charterCanonicalHash;
+
 function getCharterPlainText(){
   return CHARTER.flatMap(ch=>ch.articles.map(a=>`${a.num}: ${a.title}\n${a.body.replace(/<[^>]+>/g,'')}\n${a.sherpa_ext||''}`)).join('\n\n');
 }
+window.getCharterPlainText = getCharterPlainText;
 
 async function stampCharterOnBitcoin(){
   try{
-    const text=getCharterPlainText();
-    const buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(text));
-    const hash=Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join('');
+    const hash = await charterCanonicalHash();
     state.charterHash=hash;
     localStorage.setItem('sc_charter_hash',hash);
     // Canonical deep-link only: /stamp?hash=&ref= — never satohash.io/?hash=
@@ -2305,9 +2313,7 @@ async function stampCharterOnBitcoin(){
  */
 async function stampCharterViaApi(){
   try{
-    const text=getCharterPlainText();
-    const buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(text));
-    const hash=Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join('');
+    const hash = await charterCanonicalHash();
     state.charterHash=hash;
     localStorage.setItem('sc_charter_hash',hash);
     toast('Submitting stamp to api.satohash.io…','info');
@@ -2348,7 +2354,7 @@ window.initStampStatusWidget = async function initStampStatusWidget() {
   } catch (_) {
     hashEl.textContent = 'unavailable';
   }
-  const health = await window.satohashGetApiHealth ? window.satohashGetApiHealth(false) : null;
+  const health = window.satohashGetApiHealth ? await window.satohashGetApiHealth(false) : null;
   if (health) {
     if (health.ok) { apiEl.textContent = health.status === 'degraded' ? 'Degraded' : 'Online'; apiEl.classList.add('is-ok'); }
     else { apiEl.textContent = 'Unreachable'; apiEl.classList.add('is-warn'); apiEl.title = health.error || 'API offline'; }
@@ -2420,7 +2426,7 @@ function copyNostrNpub(){
   navigator.clipboard.writeText(npub).then(()=>toast('Sherpa npub copied — works on any Nostr client','success'));
 }
 function copyNostrOps(){
-  const ops = window.NOSTR_NIP05_OPS || 'kimi@sherpacarta.org';
+  const ops = window.NOSTR_NIP05_OPS || 'sherpa@sherpacarta.org';
   navigator.clipboard.writeText(ops).then(()=>toast('Suite ops NIP-05 copied: ' + ops,'success'));
 }
 window.copyNostrNip = copyNostrNip;

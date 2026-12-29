@@ -17,7 +17,7 @@ const checks = [
   ['video handoff preserves proof boundary', read('docs/VIDEO-ONE-MINUTE-HANDOFF.md').includes('does not prove the text is true')],
   ['share page has platform copy', ['WhatsApp', 'Nostr', 'X / Facebook'].every((value) => read('public/share.html').includes(value))],
   ['disclosure script is loaded on share page', read('public/share.html').includes('/js/sc-disclosure.js')],
-  ['sitemap generator includes rights route', read('scripts/generate-sitemap.mjs').includes('/rights.html')],
+  ['sitemap includes rights route', read('public/sitemap.xml').includes('https://sherpacarta.org/rights<')],
   ['hero splits local sign vs Canada campaign', home.includes('hero-choice') && home.includes('/canada/sign') && home.includes('House of Commons')],
   ['start page includes Canadian and Media roles', ['CANADIAN', 'MEDIA', '/canada/sign', '/press-kit.html'].every((value) => read('public/start.html').includes(value))],
   ['empty-state styles exist', css.includes('.sc-empty')],

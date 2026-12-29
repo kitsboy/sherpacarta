@@ -1,8 +1,8 @@
 # SOURCE-OF-TRUTH.md — sherpacarta
 
 **Project Name:** SherpaCarta  
-**Date:** 2026-09-10 (last updated 2026-10-22 — zero-tracking copy retire + own RSS feed; deploy log in `LATEST-UPDATE.md`)
-**BUILD:** Vite/React app + static `public/` set · SW **v9.15** · asset `v=926` · local sign vs Canada campaign
+**Date:** 2026-09-10 (last updated 2026-12-29 — canonical hash = sha256(charter.txt), Satohash stamp, about/faq pages; deploy log in `LATEST-UPDATE.md`)
+**BUILD:** static `public/` set (+ small React verify surface) · SW **v9.16** · asset `v=927` · BUILD 812
 **Live:** https://sherpacarta.org  **GitHub:** https://github.com/kitsboy/sherpacarta.git  
 **Repo-HEAD reference:** see latest confirmed deployed SHA in `LATEST-UPDATE.md` (this doc's
 "Last goodbye" line below is historical, superseded by that file).
@@ -51,6 +51,24 @@ make it a habit. `deploy.sh` is a rare local helper (now secret-free, refuses wi
 POSTs the pasted SHA-256 hash to the **hosted family API** `https://api.satohash.io/api/verify`
 (no local `/api/verify` function exists). A forged/hit-less hash returns HTTP 404 + a JSON
 `{verified:false}` body — the component renders that as **"Not proven"**, never as a network error.
+
+**Canonical hash (since 2026-12-29):** the published release hash in `public/api/v1/hash.json`
+is `SHA-256(charter.txt)` — the same bytes a visitor downloads. Reproduce with
+`curl -s https://sherpacarta.org/charter.txt | sha256sum`. The footer hash, the Stamp button,
+and `copySatohashLink` all call `window.charterCanonicalHash()` (fetches `/charter.txt`), so
+there is ONE reproducible document fingerprint. `scripts/generate-api.mjs` is the generator;
+never hand-edit `hash.json`.
+
+**Satohash stamp of the charter:** POST `https://api.satohash.io/api/stamp`
+`{hash, filename:"sherpacarta-charter"}` with `X-Satohash-Client: sherpacarta` → returns an
+OTS proof id; upgrade to `confirmed` only when a Bitcoin block contains it. Receipt lives in
+`public/data/charter-stamp.json` (id, hash, status, verify URL).
+
+**Public identity:** `sherpa@sherpacarta.org` (product). Do NOT publish internal agent names
+(suite-ops aliases) on public pages.
+
+**About / FAQ:** `public/about.html` states plainly "no legal entity yet"; `public/faq.html`
+holds the FAQ bank (index keeps its accordion).
 
 ## Core Files
 

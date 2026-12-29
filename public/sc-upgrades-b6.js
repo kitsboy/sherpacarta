@@ -381,7 +381,7 @@
   feat(540, 'NIP-05 verification hint', () => {
     const panel = document.querySelector('.nostr-panel p');
     if (panel) {
-      panel.innerHTML += ' Official NIP-05: <code style="color:var(--em)">sherpa@sherpacarta.org</code> (also kimi@) — <button type="button" class="btn btn-ghost" style="font-size:.6rem;padding:.1rem .3rem" onclick="copyNostrNip()">copy</button> · <button type="button" class="btn btn-ghost" style="font-size:.6rem;padding:.1rem .3rem" onclick="publishMyNostrRelays&&publishMyNostrRelays()" title="Publish your NIP-65 relay list">NIP-65</button>';
+      panel.innerHTML += ' Official NIP-05: <code style="color:var(--em)">sherpa@sherpacarta.org</code> — <button type="button" class="btn btn-ghost" style="font-size:.6rem;padding:.1rem .3rem" onclick="copyNostrNip()">copy</button> · <button type="button" class="btn btn-ghost" style="font-size:.6rem;padding:.1rem .3rem" onclick="publishMyNostrRelays&&publishMyNostrRelays()" title="Publish your NIP-65 relay list">NIP-65</button>';
     }
   });
 
