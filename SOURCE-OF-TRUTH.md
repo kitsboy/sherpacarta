@@ -2,7 +2,12 @@
 
 **Project Name:** SherpaCarta  
 **Date:** 2026-09-10 (last updated 2026-12-29 — canonical hash = sha256(charter.txt), Satohash stamp, about/faq pages; deploy log in `LATEST-UPDATE.md`)
-**BUILD:** static `public/` set (+ small React verify surface) · SW **v9.17** · asset `v=928` · BUILD 813
+<!-- docs:facts:start -->
+**BUILD:** 813 · SW **v9.17** · asset **v=928** · **114** articles · sitemap **46** clean URLs
+**Canonical hash:** `SHA-256(charter.txt)` = `1221d748778836eedb59b67494b956ffef3a315ec89706126fbfb5cbd6ab09e5`
+**Stamp:** `307e2f8a` — **pending** · verify https://satohash.io/verify/307e2f8a-b1ea-407d-adb8-a338430a916a · `/data/charter-stamp.json`
+**Rails:** on-chain BTC live (`bc1p2e4c0pny…`) · Lightning live (`sherpacarta@breez.tips`) · Silent Payments planned
+<!-- docs:facts:end -->
 **Live:** https://sherpacarta.org  **GitHub:** https://github.com/kitsboy/sherpacarta.git  
 **Repo-HEAD reference:** see latest confirmed deployed SHA in `LATEST-UPDATE.md` (this doc's
 "Last goodbye" line below is historical, superseded by that file).

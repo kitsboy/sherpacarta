@@ -2,7 +2,14 @@
 
 **Version 4.0 — 2026-12-29**
 
-**BUILD:** 812 · SW **v9.16** · asset **v=927** · **English first. International expansion second.**
+<!-- docs:facts:start -->
+**BUILD:** 813 · SW **v9.17** · asset **v=928** · **114** articles · sitemap **46** clean URLs
+**Canonical hash:** `SHA-256(charter.txt)` = `1221d748778836eedb59b67494b956ffef3a315ec89706126fbfb5cbd6ab09e5`
+**Stamp:** `307e2f8a` — **pending** · verify https://satohash.io/verify/307e2f8a-b1ea-407d-adb8-a338430a916a · `/data/charter-stamp.json`
+**Rails:** on-chain BTC live (`bc1p2e4c0pny…`) · Lightning live (`sherpacarta@breez.tips`) · Silent Payments planned
+<!-- docs:facts:end -->
+
+**Language policy:** English first. International expansion second.
 
 *Verified against the live site and `main` on 2026-12-29. Where a row changes, the deploy log in `LATEST-UPDATE.md` is the source.*
 

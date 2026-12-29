@@ -1,0 +1,46 @@
+name: Docs state sync
+
+# Keeps the DERIVED facts block in docs/ROADMAP.md, README.md and SOURCE-OF-TRUTH.md
+# (and docs/STATE.json) in step with the repo's source of truth. Deterministic, no model.
+# Loop guard: commits made by this job are skipped on the next run.
+# Prose (judgement) is refreshed separately, every 2 weeks, by a scheduled agent job.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: docs-state-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    if: "${{ !startsWith(github.event.head_commit.message || '', 'docs: sync state') }}"
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Regenerate docs state from source
+        run: node scripts/generate-docs-state.mjs
+      - name: Commit and push if changed
+        run: |
+          if git diff --quiet -- docs/STATE.json docs/ROADMAP.md README.md SOURCE-OF-TRUTH.md; then
+            echo "docs state already current"
+          else
+            git config user.name "docs-sync-bot"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add docs/STATE.json docs/ROADMAP.md README.md SOURCE-OF-TRUTH.md
+            git commit -m "docs: sync state (generated)"
+            git pull --rebase --autostash origin main
+            git push origin HEAD:main
+          fi
+      - name: Verify the docs block is consistent
+        run: node scripts/check-docs-state.mjs
