@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>SherpaCarta — Read. Sign. Verify.</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: 'Cormorant Garamond'; font-weight: 400; src: url('assets/fonts/cormorant-400.woff2') format('woff2'); }
+      @font-face { font-family: 'Cormorant Garamond'; font-weight: 700; src: url('assets/fonts/cormorant-700.woff2') format('woff2'); }
+      @font-face { font-family: 'Outfit'; font-weight: 400; src: url('assets/fonts/outfit-400.woff2') format('woff2'); }
+      @font-face { font-family: 'Outfit'; font-weight: 600; src: url('assets/fonts/outfit-600.woff2') format('woff2'); }
+      @font-face { font-family: 'DM Mono'; font-weight: 400; src: url('assets/fonts/dmmono-400.woff2') format('woff2'); }
+      @font-face { font-family: 'DM Mono'; font-weight: 500; src: url('assets/fonts/dmmono-500.woff2') format('woff2'); }
+
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: #030605; }
+      #root {
+        position: relative; width: 100%; height: 100%; overflow: hidden;
+        background: #030605; color: #e8f0e8;
+        font-family: 'Outfit', system-ui, sans-serif;
+      }
+      .serif { font-family: 'Cormorant Garamond', Georgia, serif; }
+      .mono { font-family: 'DM Mono', ui-monospace, monospace; }
+      .em { color: #14d492; }
+      .em2 { color: #3de0a8; }
+      .gold { color: #e8c040; }
+
+      .scene { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
+
+      /* persistent frame */
+      #vignette { position: absolute; inset: 0; pointer-events: none;
+        background: radial-gradient(ellipse 60% 55% at 50% 48%, rgba(10,31,22,0) 0%, rgba(3,6,5,0.85) 82%); }
+      #mark { position: absolute; left: 84px; top: 64px; font-family: 'DM Mono', monospace; font-size: 22px;
+        letter-spacing: 0.26em; color: #9ff5d0; opacity: 0.85; }
+      #progress { position: absolute; left: 0; bottom: 0; height: 3px; width: 1920px;
+        transform-origin: left center; background: linear-gradient(90deg, #0f7a58, #14d492, #9ff5d0); }
+
+      /* captions */
+      .cap-row { position: absolute; left: 50%; bottom: 58px; transform: translateX(-50%);
+        width: max-content; max-width: 1600px; text-align: center;
+        font-family: 'Cormorant Garamond', Georgia, serif; font-size: 44px; font-weight: 500;
+        line-height: 1.2; color: #e8f0e8; padding: 8px 26px; background: rgba(3,6,5,0.6);
+        border-radius: 10px; white-space: nowrap; }
+
+      /* S1 — the rules wall */
+      #s1-fine { position: absolute; inset: 0; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 60px;
+        padding: 150px 120px; font-family: 'DM Mono', monospace; font-size: 17px; line-height: 2.05; color: #5c8f7a; opacity: 0; }
+      #s1-fine p { margin: 0; }
+      #s1-q { position: relative; text-align: center; font-family: 'Cormorant Garamond', Georgia, serif;
+        font-size: 104px; font-weight: 400; color: #ffffff; letter-spacing: -0.01em; padding: 0 80px; }
+      #s1-q em { font-style: italic; color: #9ff5d0; }
+      #s1-sub { position: absolute; left: 0; right: 0; bottom: 196px; text-align: center;
+        font-family: 'DM Mono', monospace; font-size: 22px; letter-spacing: 0.3em; color: #6fae93; }
+
+      /* S2 — 114 articles */
+      #s2-wrap { width: 1560px; display: flex; justify-content: space-between; align-items: center; gap: 80px; }
+      #s2-left { width: 700px; }
+      #s2-kicker { font-family: 'DM Mono', monospace; font-size: 22px; letter-spacing: 0.3em; color: #6fae93; margin-bottom: 14px; }
+      #s2-title { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 120px; font-weight: 700; line-height: 0.95; color: #ffffff; }
+      #s2-num { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 240px; font-weight: 700; line-height: 0.9; color: #14d492; margin-top: 6px; }
+      #s2-numlab { font-family: 'DM Mono', monospace; font-size: 26px; letter-spacing: 0.22em; color: #e8f0e8; }
+      #s2-right { width: 660px; display: flex; flex-direction: column; gap: 26px; }
+      .pillar { display: flex; align-items: center; gap: 22px; padding: 18px 24px; border-left: 3px solid #14d492;
+        background: rgba(10,31,22,0.55); border-radius: 0 12px 12px 0; }
+      .pillar .dot { width: 14px; height: 14px; border-radius: 50%; background: #3de0a8; }
+      .pillar .pname { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 54px; font-weight: 700; color: #ffffff; }
+      .pillar .pdesc { font-family: 'DM Mono', monospace; font-size: 20px; color: #9fb5a8; margin-left: auto; }
+
+      /* S3 — not law, a declaration */
+      #s3-wrap { text-align: center; }
+      #s3-a { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 168px; font-weight: 700; line-height: 1.0; color: #ffffff; }
+      #s3-b { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 168px; font-weight: 400; font-style: italic; line-height: 1.05; color: #9ff5d0; }
+      #s3-badge { display: inline-block; margin-top: 30px; font-family: 'DM Mono', monospace; font-size: 26px;
+        letter-spacing: 0.2em; color: #f5d76a; border: 1px solid rgba(232,192,64,0.55);
+        background: rgba(232,192,64,0.08); padding: 12px 32px; border-radius: 999px; }
+      #s3-rule { margin-top: 26px; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 52px; color: #e8f0e8; }
+      #s3-art { margin-top: 10px; font-family: 'DM Mono', monospace; font-size: 22px; letter-spacing: 0.28em; color: #6fae93; }
+
+      /* S4 — signing on this device */
+      #s4-card { width: 1020px; padding: 56px 68px; border-radius: 22px; background: #0a1f16;
+        border: 1px solid #2a6b4f; box-shadow: 0 50px 140px rgba(0,0,0,0.7); }
+      #s4-kicker { font-family: 'DM Mono', monospace; font-size: 22px; letter-spacing: 0.28em; color: #6fae93; }
+      #s4-field { margin-top: 26px; height: 92px; border-radius: 14px; border: 1px solid #2a6b4f;
+        background: rgba(3,6,5,0.6); display: flex; align-items: center; padding: 0 28px;
+        font-family: 'Outfit', sans-serif; font-size: 34px; color: #6c897a; }
+      #s4-btn { margin-top: 26px; display: block; width: max-content; font-family: 'Outfit', sans-serif; font-weight: 600;
+        font-size: 30px; color: #030605; background: #14d492; padding: 20px 44px; border-radius: 999px; }
+      #s4-done { margin-top: 24px; display: none; font-family: 'DM Mono', monospace; font-size: 30px; color: #9ff5d0; }
+      #s4-note { margin-top: 24px; font-family: 'DM Mono', monospace; font-size: 22px; letter-spacing: 0.06em; color: #9fb5a8; }
+
+      /* S5 — the fingerprint */
+      #s5-wrap { width: 1560px; text-align: center; }
+      #s5-kicker { font-family: 'DM Mono', monospace; font-size: 22px; letter-spacing: 0.3em; color: #6fae93; }
+      #s5-hash { margin: 30px auto 0; font-family: 'DM Mono', monospace; font-size: 52px; line-height: 1.35;
+        color: #9ff5d0; letter-spacing: 0.06em; }
+      #s5-hash span { display: block; }
+      #s5-cmd { margin: 44px auto 0; width: max-content; text-align: left; font-family: 'DM Mono', monospace;
+        font-size: 34px; color: #e8f0e8; background: #0a1f16; border: 1px solid #2a6b4f;
+        border-radius: 14px; padding: 22px 34px; }
+      #s5-out { margin-top: 16px; font-family: 'DM Mono', monospace; font-size: 34px; color: #3de0a8; }
+      #s5-note { margin-top: 18px; font-family: 'DM Mono', monospace; font-size: 20px; letter-spacing: 0.18em; color: #6fae93; }
+
+      /* S6 — Satohash */
+      #s6-wrap { width: 1620px; }
+      #s6-kicker { text-align: center; font-family: 'DM Mono', monospace; font-size: 22px; letter-spacing: 0.3em; color: #6fae93; margin-bottom: 34px; }
+      #s6-row { display: flex; align-items: center; justify-content: center; gap: 34px; }
+      #s6-hash { font-family: 'DM Mono', monospace; font-size: 28px; color: #9ff5d0; padding: 18px 26px;
+        border: 1px solid #2a6b4f; border-radius: 12px; background: #0a1f16; }
+      #s6-arrow { font-family: 'DM Mono', monospace; font-size: 54px; color: #14d492; }
+      #s6-card { padding: 22px 30px; border-radius: 14px; background: #0a1f16; border: 1px solid #e8c040;
+        text-align: left; }
+      #s6-card .t { font-family: 'DM Mono', monospace; font-size: 24px; letter-spacing: 0.16em; color: #f5d76a; }
+      #s6-card .v { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 48px; font-weight: 700; color: #ffffff; }
+      #s6-card .s { font-family: 'DM Mono', monospace; font-size: 22px; color: #9fb5a8; margin-top: 4px; }
+      #s6-block { padding: 22px 28px; border-radius: 14px; background: #0a1f16; border: 1px dashed #2a6b4f; text-align: center; width: 430px; }
+      #s6-block .t { font-family: 'DM Mono', monospace; font-size: 22px; letter-spacing: 0.2em; color: #6fae93; }
+      #s6-pill { display: inline-block; margin-top: 12px; font-family: 'DM Mono', monospace; font-size: 30px; letter-spacing: 0.18em;
+        color: #f5d76a; border: 1px solid rgba(232,192,64,0.6); background: rgba(232,192,64,0.1); padding: 8px 26px; border-radius: 999px; }
+      #s6-sub { margin-top: 14px; font-family: 'DM Mono', monospace; font-size: 19px; color: #9fb5a8; }
+      #s6-honest { margin-top: 36px; text-align: center; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 46px; color: #e8f0e8; }
+
+      /* S7 — read, sign, verify */
+      #s7-wrap { text-align: center; }
+      #s7-line { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 190px; font-weight: 700; line-height: 1.02; color: #ffffff; }
+      #s7-line .em { color: #14d492; }
+      #s7-url { margin-top: 44px; font-family: 'DM Mono', monospace; font-size: 52px; letter-spacing: 0.18em; color: #9ff5d0; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="read-sign-verify" data-start="0" data-width="1920" data-height="1080" data-duration="65">
+
+      <div id="vignette"></div>
+      <div id="mark">SHERPACARTA · WHAT IT IS</div>
+      <div id="progress"></div>
+
+      <!-- S1 0 → 6.40 -->
+      <section id="s1" class="clip scene" data-start="0" data-duration="6.4" data-track-index="1">
+        <div id="s1-fine">
+          <p>SECTION 4.2 — By accessing this service you agree that all content, behaviour, and metadata generated while using it may be collected, processed, scored and shared with partners whose names are listed in a schedule we may update at any time.</p>
+          <p>SECTION 6.1 — We may modify these terms, and your continued use of the service means you accept the modified terms. Notice may be given by posting. Nothing in this agreement limits our discretion.</p>
+          <p>SECTION 9.4 — Consent is deemed given where not actively withdrawn. Data may be retained beyond the period stated where necessary for our legitimate interests, as determined by us.</p>
+        </div>
+        <div id="s1-q">Who wrote <em>the rules?</em></div>
+        <div id="s1-sub">THE INTERNET RUNS ON RULES</div>
+      </section>
+
+      <!-- S2 6.35 → 17.80 -->
+      <section id="s2" class="clip scene" data-start="6.35" data-duration="11.45" data-track-index="1">
+        <div id="s2-wrap">
+          <div id="s2-left">
+            <div id="s2-kicker">THE CHARTER</div>
+            <div id="s2-title">SherpaCarta</div>
+            <div id="s2-num">114</div>
+            <div id="s2-numlab">SHORT ARTICLES</div>
+          </div>
+          <div id="s2-right">
+            <div class="pillar" id="s2-p1"><span class="dot"></span><span class="pname">Privacy</span><span class="pdesc">Art. 7–11</span></div>
+            <div class="pillar" id="s2-p2"><span class="dot"></span><span class="pname">Access</span><span class="pdesc">Art. 22</span></div>
+            <div class="pillar" id="s2-p3"><span class="dot"></span><span class="pname">Free expression</span><span class="pdesc">Art. 31</span></div>
+            <div class="pillar" id="s2-p4"><span class="dot"></span><span class="pname">Your data</span><span class="pdesc">Art. 12 · 47</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- S3 17.80 → 29.30 -->
+      <section id="s3" class="clip scene" data-start="17.8" data-duration="11.5" data-track-index="1">
+        <div id="s3-wrap">
+          <div id="s3-a">Not law.</div>
+          <div id="s3-b">A declaration.</div>
+          <div id="s3-badge">CC0 · PUBLIC DOMAIN</div>
+          <div id="s3-rule">Rights may only expand — never shrink.</div>
+          <div id="s3-art">ARTICLE 114 · A LIVING DOCUMENT</div>
+        </div>
+      </section>
+
+      <!-- S4 29.30 → 35.80 -->
+      <section id="s4" class="clip scene" data-start="29.3" data-duration="6.5" data-track-index="1">
+        <div id="s4-card">
+          <div id="s4-kicker">SIGN · LOCAL ONLY</div>
+          <div id="s4-field">Your name</div>
+          <div id="s4-btn">Sign locally</div>
+          <div id="s4-done">Signed on this device ✓</div>
+          <div id="s4-note">No account · no server · nothing leaves your browser</div>
+        </div>
+      </section>
+
+      <!-- S5 35.80 → 46.70 -->
+      <section id="s5" class="clip scene" data-start="35.8" data-duration="10.9" data-track-index="1">
+        <div id="s5-wrap">
+          <div id="s5-kicker">VERIFY THE TEXT</div>
+          <div id="s5-hash">
+            <span id="s5-h1">1221d748778836ee</span>
+            <span id="s5-h2">db59b67494b956ff</span>
+            <span id="s5-h3">ef3a315ec8970612</span>
+            <span id="s5-h4">6fbfb5cbd6ab09e5</span>
+          </div>
+          <div id="s5-cmd">$ sha256sum charter.txt</div>
+          <div id="s5-out">1221d748778836ee…d6ab09e5 ✓</div>
+          <div id="s5-note">PRINTED AT THE BOTTOM OF EVERY PAGE</div>
+        </div>
+      </section>
+
+      <!-- S6 46.70 → 57.30 -->
+      <section id="s6" class="clip scene" data-start="46.7" data-duration="10.6" data-track-index="1">
+        <div id="s6-wrap">
+          <div id="s6-kicker">TIME-STAMPED · CHECKABLE BY ANYONE</div>
+          <div id="s6-row">
+            <div id="s6-hash">SHA-256 1221d748…</div>
+            <div id="s6-arrow">→</div>
+            <div id="s6-card">
+              <div class="t">SATOHASH · OPENTIMESTAMPS</div>
+              <div class="v">Stamp 307e2f8a</div>
+              <div class="s">the same fingerprint, recorded</div>
+            </div>
+            <div id="s6-arrow2">→</div>
+            <div id="s6-block">
+              <div class="t">BITCOIN</div>
+              <div id="s6-pill">PENDING</div>
+              <div id="s6-sub">shown honestly — pending, or confirmed</div>
+            </div>
+          </div>
+          <div id="s6-honest">No checkmark until Bitcoin says so.</div>
+        </div>
+      </section>
+
+      <!-- S7 57.30 → 65.00 -->
+      <section id="s7" class="clip scene" data-start="57.3" data-duration="7.7" data-track-index="1">
+        <div id="s7-wrap">
+          <div id="s7-line"><span id="s7-a">Read it.</span> <span id="s7-b">Sign it.</span> <span id="s7-c" class="em">Verify it.</span></div>
+          <div id="s7-url">sherpacarta.org</div>
+        </div>
+      </section>
+
+      <!-- captions -->
+      <div id="c01" class="clip cap-row" data-start="0.60" data-duration="2.35" data-track-index="3">The internet runs on rules.</div>
+      <div id="c02" class="clip cap-row" data-start="2.95" data-duration="3.12" data-track-index="3">Most of them were written to serve someone else.</div>
+      <div id="c03" class="clip cap-row" data-start="6.62" data-duration="3.68" data-track-index="3">SherpaCarta is a charter — 114 short articles.</div>
+      <div id="c04" class="clip cap-row" data-start="10.30" data-duration="7.22" data-track-index="3">Privacy. Access. Free expression. Control of your own data.</div>
+      <div id="c05" class="clip cap-row" data-start="18.07" data-duration="3.53" data-track-index="3">It isn't law. It's a declaration.</div>
+      <div id="c06" class="clip cap-row" data-start="21.60" data-duration="3.60" data-track-index="3">Free, public domain — and open to change.</div>
+      <div id="c07" class="clip cap-row" data-start="25.20" data-duration="3.81" data-track-index="3">Rights can only expand, never shrink.</div>
+      <div id="c08" class="clip cap-row" data-start="29.56" data-duration="2.04" data-track-index="3">Signing takes thirty seconds.</div>
+      <div id="c09" class="clip cap-row" data-start="31.60" data-duration="1.70" data-track-index="3">It stays on your device.</div>
+      <div id="c10" class="clip cap-row" data-start="33.30" data-duration="2.17" data-track-index="3">Nothing leaves your browser.</div>
+      <div id="c11" class="clip cap-row" data-start="36.02" data-duration="2.58" data-track-index="3">And the text is checkable.</div>
+      <div id="c12" class="clip cap-row" data-start="38.60" data-duration="4.00" data-track-index="3">Every page prints its one fingerprint — a SHA-256 hash.</div>
+      <div id="c13" class="clip cap-row" data-start="42.60" data-duration="3.79" data-track-index="3">Download the file. Run one command. Compare.</div>
+      <div id="c14" class="clip cap-row" data-start="46.93" data-duration="3.47" data-track-index="3">The same fingerprint goes to Satohash.</div>
+      <div id="c15" class="clip cap-row" data-start="50.40" data-duration="3.20" data-track-index="3">Its age can be anchored on Bitcoin.</div>
+      <div id="c16" class="clip cap-row" data-start="53.60" data-duration="3.35" data-track-index="3">Status is shown honestly: pending, or confirmed.</div>
+      <div id="c17" class="clip cap-row" data-start="57.49" data-duration="2.81" data-track-index="3">Read it. Sign it. Verify it.</div>
+      <div id="c18" class="clip cap-row" data-start="60.30" data-duration="2.40" data-track-index="3">sherpacarta.org</div>
+
+      <!-- narration -->
+      <audio id="vo1" src="vo/01.mp3" data-start="0.60" data-duration="5.472" data-track-index="20" data-volume="1"></audio>
+      <audio id="vo2" src="vo/02.mp3" data-start="6.622" data-duration="10.896" data-track-index="20" data-volume="1"></audio>
+      <audio id="vo3" src="vo/03.mp3" data-start="18.068" data-duration="10.944" data-track-index="20" data-volume="1"></audio>
+      <audio id="vo4" src="vo/04.mp3" data-start="29.562" data-duration="5.904" data-track-index="20" data-volume="1"></audio>
+      <audio id="vo5" src="vo/05.mp3" data-start="36.016" data-duration="10.368" data-track-index="20" data-volume="1"></audio>
+      <audio id="vo6" src="vo/06.mp3" data-start="46.934" data-duration="10.008" data-track-index="20" data-volume="1"></audio>
+      <audio id="vo7" src="vo/07.mp3" data-start="57.492" data-duration="5.16" data-track-index="20" data-volume="1"></audio>
+    </div>
+
+    <script>
+      const tl = gsap.timeline({ paused: true });
+
+      // gentle progress line across the whole film
+      tl.fromTo('#progress', { scaleX: 0 }, { scaleX: 1, duration: 65, ease: 'none' }, 0);
+
+      // ---- S1 (0 → 6.4): rules wall, then the question
+      tl.fromTo('#s1-fine', { opacity: 0 }, { opacity: 0.55, duration: 2.2, ease: 'sine.out' }, 0.1);
+      tl.to('#s1-fine', { opacity: 0.18, duration: 1.4, ease: 'sine.inOut' }, 2.4);
+      tl.fromTo('#s1-sub', { opacity: 0 }, { opacity: 1, duration: 0.9, ease: 'sine.out' }, 0.3);
+      tl.fromTo('#s1-q', { y: 34, opacity: 0 }, { y: 0, opacity: 1, duration: 1.3, ease: 'power2.out' }, 2.6);
+
+      // ---- S2 (6.35): charter + 114 + pillars
+      tl.fromTo('#s2-kicker', { opacity: 0, x: -26 }, { opacity: 1, x: 0, duration: 0.8, ease: 'power2.out' }, 6.45);
+      tl.fromTo('#s2-title', { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 1.0, ease: 'power2.out' }, 6.75);
+      tl.fromTo('#s2-num', { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 1.0, ease: 'power2.out' }, 7.9);
+      tl.fromTo('#s2-numlab', { opacity: 0 }, { opacity: 1, duration: 0.7, ease: 'sine.out' }, 8.9);
+      tl.fromTo('#s2-p1', { opacity: 0, x: 34 }, { opacity: 1, x: 0, duration: 0.8, ease: 'power2.out' }, 10.9);
+      tl.fromTo('#s2-p2', { opacity: 0, x: 34 }, { opacity: 1, x: 0, duration: 0.8, ease: 'power2.out' }, 12.0);
+      tl.fromTo('#s2-p3', { opacity: 0, x: 34 }, { opacity: 1, x: 0, duration: 0.8, ease: 'power2.out' }, 13.0);
+      tl.fromTo('#s2-p4', { opacity: 0, x: 34 }, { opacity: 1, x: 0, duration: 0.8, ease: 'power2.out' }, 14.5);
+
+      // ---- S3 (17.8): not law / a declaration
+      tl.fromTo('#s3-a', { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 1.1, ease: 'power2.out' }, 17.95);
+      tl.fromTo('#s3-b', { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 1.1, ease: 'power2.out' }, 20.55);
+      tl.fromTo('#s3-badge', { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.8, ease: 'power2.out' }, 23.1);
+      tl.fromTo('#s3-rule', { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.9, ease: 'power2.out' }, 25.0);
+      tl.fromTo('#s3-art', { opacity: 0 }, { opacity: 1, duration: 0.8, ease: 'sine.out' }, 26.0);
+
+      // ---- S4 (29.3): sign locally
+      tl.fromTo('#s4-card', { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 1.0, ease: 'power2.out' }, 29.45);
+      tl.fromTo('#s4-field', { opacity: 0 }, { opacity: 1, duration: 0.7, ease: 'sine.out' }, 29.9);
+      tl.fromTo('#s4-btn', { opacity: 0, scale: 0.96 }, { opacity: 1, scale: 1, duration: 0.6, ease: 'power2.out' }, 30.6);
+      tl.to('#s4-btn', { scale: 0.95, duration: 0.14, ease: 'power1.inOut' }, 31.75);
+      tl.to('#s4-btn', { scale: 1, duration: 0.18, ease: 'power1.out' }, 31.9);
+      tl.set('#s4-done', { display: 'block' }, 32.05);
+      tl.fromTo('#s4-done', { opacity: 0 }, { opacity: 1, duration: 0.5, ease: 'sine.out' }, 32.05);
+      tl.fromTo('#s4-note', { opacity: 0 }, { opacity: 1, duration: 0.7, ease: 'sine.out' }, 33.2);
+
+      // ---- S5 (35.8): fingerprint + command
+      tl.fromTo('#s5-kicker', { opacity: 0 }, { opacity: 1, duration: 0.8, ease: 'sine.out' }, 35.9);
+      tl.fromTo('#s5-h1', { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.6, ease: 'power2.out' }, 36.4);
+      tl.fromTo('#s5-h2', { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.6, ease: 'power2.out' }, 36.9);
+      tl.fromTo('#s5-h3', { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.6, ease: 'power2.out' }, 37.4);
+      tl.fromTo('#s5-h4', { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.6, ease: 'power2.out' }, 37.9);
+      tl.fromTo('#s5-cmd', { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.8, ease: 'power2.out' }, 40.3);
+      tl.fromTo('#s5-out', { opacity: 0 }, { opacity: 1, duration: 0.7, ease: 'sine.out' }, 42.9);
+      tl.fromTo('#s5-note', { opacity: 0 }, { opacity: 1, duration: 0.8, ease: 'sine.out' }, 44.4);
+
+      // ---- S6 (46.7): Satohash + pending block
+      tl.fromTo('#s6-kicker', { opacity: 0 }, { opacity: 1, duration: 0.8, ease: 'sine.out' }, 46.85);
+      tl.fromTo('#s6-hash', { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.8, ease: 'power2.out' }, 47.2);
+      tl.fromTo('#s6-arrow', { opacity: 0 }, { opacity: 1, duration: 0.5, ease: 'sine.out' }, 48.4);
+      tl.fromTo('#s6-card', { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.8, ease: 'power2.out' }, 48.8);
+      tl.fromTo('#s6-arrow2', { opacity: 0 }, { opacity: 1, duration: 0.5, ease: 'sine.out' }, 50.0);
+      tl.fromTo('#s6-block', { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.8, ease: 'power2.out' }, 50.4);
+      tl.fromTo('#s6-pill', { opacity: 0, scale: 0.94 }, { opacity: 1, scale: 1, duration: 0.6, ease: 'power2.out' }, 52.2);
+      tl.fromTo('#s6-honest', { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.9, ease: 'power2.out' }, 53.4);
+
+      // ---- S7 (57.3): read / sign / verify + url
+      tl.fromTo('#s7-a', { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.8, ease: 'power2.out' }, 57.45);
+      tl.fromTo('#s7-b', { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.8, ease: 'power2.out' }, 58.35);
+      tl.fromTo('#s7-c', { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.8, ease: 'power2.out' }, 59.25);
+      tl.fromTo('#s7-url', { opacity: 0 }, { opacity: 1, duration: 1.0, ease: 'sine.out' }, 60.2);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines['read-sign-verify'] = tl;
+    </script>
+  </body>
+</html>

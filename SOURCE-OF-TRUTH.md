@@ -3,7 +3,7 @@
 **Project Name:** SherpaCarta  
 **Date:** 2026-09-10 (last updated 2026-12-29 — canonical hash = sha256(charter.txt), Satohash stamp, about/faq pages; deploy log in `LATEST-UPDATE.md`)
 <!-- docs:facts:start -->
-**BUILD:** 813 · SW **v9.17** · asset **v=928** · **114** articles · sitemap **46** clean URLs
+**BUILD:** 814 · SW **v9.18** · asset **v=929** · **114** articles · sitemap **46** clean URLs
 **Canonical hash:** `SHA-256(charter.txt)` = `1221d748778836eedb59b67494b956ffef3a315ec89706126fbfb5cbd6ab09e5`
 **Stamp:** `307e2f8a` — **pending** · verify https://satohash.io/verify/307e2f8a-b1ea-407d-adb8-a338430a916a · `/data/charter-stamp.json`
 **Rails:** on-chain BTC live (`bc1p2e4c0pny…`) · Lightning live (`sherpacarta@breez.tips`) · Silent Payments planned
@@ -110,6 +110,8 @@ holds the FAQ bank (index keeps its accordion).
 - `public/fonts/` + `public/vendor/fontawesome/` — self-hosted
 - `public/canada/*` — hub, sign, join, paper, official, organizer, proof, about, bc/
 - `public/video/sherpacarta-one-minute-draft.mp4` — first-look one-minute **silent visual draft** (DEMO DATA; temporary geometric presenter; no embedded voiceover or music)
+
+- `public/video/read-sign-verify.mp4` + `read-sign-verify-poster.jpg` — 65 s homepage film (BUILD 814, 2026-12-29); project source `video/read-sign-verify/` (SCRIPT/DESIGN/index.html, VO in `vo/`, self-hosted fonts). Homepage `#watch` + `/film`.
 - `public/video/sherpacarta-one-minute-contact-sheet.jpg` — draft review contact sheet
 - `public/jurisdictions.html`, `status.html`, `treasury.html`
 

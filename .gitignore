@@ -40,3 +40,9 @@ video/sherpacarta-2min/*.aiff
 
 # Lighthouse CI local output
 .lighthouseci/
+
+# SherpaCarta 65s homepage film (large local media)
+video/read-sign-verify/out.mp4
+video/read-sign-verify/renders/
+video/read-sign-verify/.hyperframes/
+video/read-sign-verify/node_modules/

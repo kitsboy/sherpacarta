@@ -5033,3 +5033,13 @@ input,textarea,[contenteditable="true"]{cursor:text!important}
 
 /* touch targets: inline footer/legal links get >=24px hit height (WCAG 2.5.8) */
 .legal-links a,.footer-col a{display:inline-flex;align-items:center;min-height:24px;min-width:24px;padding-inline:2px}
+
+/* WATCH — homepage explainer film (65s) */
+.sc-watch{padding-top:clamp(1rem,3vw,2rem)}
+.watch-inner{max-width:1000px;margin:0 auto;padding:0 1.25rem}
+.watch-lead{color:var(--text2);font-size:.92rem;line-height:1.75;max-width:660px;margin:.4rem 0 1.4rem}
+.watch-figure{margin:0}
+.watch-video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:14px;border:1px solid var(--border);background:#030605;box-shadow:0 30px 80px rgba(0,0,0,.55)}
+.watch-cap{margin-top:.75rem;font-family:var(--mono);font-size:.72rem;color:var(--text3);line-height:1.7}
+.watch-cap a{color:var(--text2)}
+@media(max-width:640px){.watch-video{border-radius:10px}}

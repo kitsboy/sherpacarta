@@ -1,0 +1,9 @@
+1. The internet runs on rules. Most of them were written to serve someone else.
+2. SherpaCarta is a charter — a hundred and fourteen short articles for digital life. Privacy. Access. Free expression. And control of your own data.
+3. It isn't law. It's a declaration. Free, public domain — and open to change. Rights can only expand, never shrink.
+4. Signing takes thirty seconds. It stays on your device. Nothing leaves your browser.
+5. And the text is checkable. Every page prints its one fingerprint — a SHA-256 hash. Download the file, run one command, compare.
+6. That same fingerprint goes to Satohash, so its age can be anchored on Bitcoin. And the status is shown honestly: pending, or confirmed.
+7. Read it. Sign it. Verify it. SherpaCarta dot org.
+
+Voice starts at 0.60 / 6.62 / 18.07 / 29.56 / 36.02 / 46.93 / 57.49 s (sum 58.75 s of voice inside 65 s).
