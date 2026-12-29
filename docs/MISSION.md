@@ -4,7 +4,7 @@ project: sherpacarta
 version: 2.0.0
 audience: internal
 tags: [project, mission, purpose, values, digital-rights]
-last_updated: 2026-07-02
+last_updated: 2026-12-29
 owner: Cam / Give A Bit
 ---
 

@@ -2,6 +2,9 @@
 title: Changelog
 project: sherpacarta
 version_history:
+  - version: 6.0.0
+    date: 2026-12-29
+    summary: Trust pass — canonical hash = SHA-256(charter.txt), charter stamped on Satohash, public identity sherpa@sherpacarta.org, about + faq pages, honest notes, clean 46-URL sitemap, static JSON-LD (BUILD 812)
   - version: 5.0.0
     date: 2026-07-09
     summary: World-class design sprint — conversion UX, self-host fonts, honest signing (BUILD 720)
@@ -24,7 +27,7 @@ version_history:
     date: 2026-06-10
     summary: Full single-page charter site, marketing docs
 audience: devs
-last_updated: 2026-07-09
+last_updated: 2026-12-29
 owner: Cam / Give A Bit
 ---
 

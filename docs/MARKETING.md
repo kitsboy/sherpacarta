@@ -80,7 +80,7 @@ It is open source, CC0 public domain, funded only by Bitcoin donations, and desi
 **Social Handles:**
 - Email: hello@giveabit.io (subject: Sherpacarta)
 - X / Twitter: @give_bit — https://twitter.com/give_bit
-- Nostr NIP-05: kimi@giveabit.io
+- Nostr NIP-05: sherpa@sherpacarta.org
 - GitHub: https://github.com/kitsboy/sherpacarta
 - Primary site: https://sherpacarta.org/
 - Built by: https://giveabit.io

@@ -1,7 +1,10 @@
 # SherpaCarta Platform Roadmap
 
-**Version 3.0 — 2026-07-07**  
-**BUILD:** 688 · **English first. International expansion second.**
+**Version 4.0 — 2026-12-29**
+
+**BUILD:** 812 · SW **v9.16** · asset **v=927** · **English first. International expansion second.**
+
+*Verified against the live site and `main` on 2026-12-29. Where a row changes, the deploy log in `LATEST-UPDATE.md` is the source.*
 
 ---
 
@@ -14,39 +17,44 @@ Build the defining civic document of the 21st century: a **living, editable, tim
 ## Phase 1 — Foundation ✅ (Q3 2026)
 
 | Deliverable | Status | Notes |
-|-------------|--------|-------|
+| --- | --- | --- |
 | Single-page charter experience | ✅ Live | sherpacarta.org |
 | Architecture split (CSS/JS) | ✅ | `sc-main.css`, `sc-core.js`, `sc-bundle.js` |
-| Real Bitcoin donation address | ✅ | On-chain treasury |
-| Lightning (temp + warning) | ✅ | Placeholder until live LNURL |
+| Bitcoin donation address | ✅ | On-chain treasury `bc1p2e4c0pn…j5xq` (0 sats today) |
+| Lightning | ✅ Live | `sherpacarta@breez.tips` (Breez Spark, 2026-08-27) |
 | Canada / BC Challenge section | ✅ | Main site + `/canada/` pages |
-| Canada petition system | ✅ | BUILD 687 — passkey, Nostr, Satohash |
-| Treasury dashboard | ✅ | `treasury.html` + mempool.space |
-| Bug bounty page | ✅ | `security.html` |
-| Docs: mission, marketing, SEO, deployment | ✅ | `docs/` |
-| Local signing | ✅ | localStorage |
-| OpenTimestamp via Satohash | ✅ | SHA-256 + stamp link |
-| sitemap.xml + robots.txt | ✅ | 143 URLs |
+| Canada petition system | ✅ | Passkey, Nostr, Satohash, paper sheets |
+| Treasury dashboard | ✅ | `/treasury` + mempool.space |
+| Bug bounty page | ✅ | `/security` |
+| Docs: mission, marketing, SEO, deployment, roadmap, handoff | ✅ | `docs/` (refreshed 2026-12-29) |
+| Local signing | ✅ | localStorage, on-device only |
+| OpenTimestamp via Satohash | ✅ | **Charter stamped 2026-12-29** — stamp `307e2f8a…` (pending confirmation; `/data/charter-stamp.json`) |
+| Canonical release hash | ✅ | `SHA-256(charter.txt)` = `1221d748778836ee…d6ab09e5` — `/api/v1/hash.json`, footer, one reproducible fingerprint |
+| sitemap.xml + robots.txt | ✅ | **46 clean URLs** with lastmod (no `.html` redirects) |
+| About + FAQ pages | ✅ | `/about` (states "no legal entity yet"), `/faq` (10 Qs) |
 
 ---
 
-## Phase 2 — Participation Layer ✅ (mostly complete)
+## Phase 2 — Participation Layer ✅ (complete)
 
 | Deliverable | Status | Notes |
-|-------------|--------|-------|
+| --- | --- | --- |
 | Nostr sign-in (NIP-07) | ✅ | Extension-based identity |
-| Amendment proposals | ✅ | Local + Nostr kind 1 |
-| Charter version hashing | ✅ | Satohash stamp |
-| Full 114-article charter | ✅ | BUILD 667 — `data/charter.json` |
-| Press section (linked outlets) | ✅ | BUILD 688 — icons + mobile marquee |
-| Press kit PDF | ⏳ | Export from MARKETING.md |
-| FAQPage JSON-LD | ✅ | Home JSON-LD + DOM sync |
+| Amendment proposals | ✅ | Local + Nostr kind 1, `/amendments` |
+| Charter version hashing | ✅ | Canonical `charter.txt` hash; Satohash stamp `307e2f8a…` |
+| Full 114-article charter | ✅ | `data/charter.json` (v2.0) |
+| Press room | ✅ | `/press` — no coverage claimed; kit, not a clip file |
+| Press kit | ✅ | `/press-kit` (boilerplate, one-liner, assets, print-to-PDF) |
+| FAQPage JSON-LD | ✅ | Static in `<head>` (10 Qs) + DOM sync |
+| Public identity | ✅ | NIP-05 `sherpa@sherpacarta.org` (product) · no internal ops names on public pages |
+| Verify surface | ✅ | `/verify` asks the family verify API; pending ≠ confirmed |
 
 **Nostr architecture:**
-- Identity: NIP-07 (Alby, nos2x, Primal)
+
+- Identity: NIP-07 (Alby, nos2x, Primal) · product NIP-05 `sherpa@sherpacarta.org`
 - Canada signatures: kind 1978 with merkle root
 - Amendments: kind 1, tags `t=sherpacarta`, `t=amendment`
-- Relays: `relay.damus.io`, `nos.lol`, `relay.snort.social`
+- Relays: `relay.damus.io`, `nos.lol`, `relay.snort.social`, `relay.nostr.band`
 
 ---
 
@@ -55,43 +63,68 @@ Build the defining civic document of the 21st century: a **living, editable, tim
 See **[CANADA-BC-CHALLENGE.md](CANADA-BC-CHALLENGE.md)**.
 
 | Deliverable | Status | Notes |
-|-------------|--------|-------|
-| Campaign pages | ✅ | `/canada/`, `/canada/bc/` |
-| Moral sign + proof | ✅ | `sc-petition-canada.js` |
-| Satohash template | ✅ | Local JSON; submit to satohash.io pending |
+| --- | --- | --- |
+| Campaign pages | ✅ | `/canada/`, `/canada/bc/`, `/canada/sign`, `/canada/paper`, `/canada/official`, `/canada/organizer`, `/canada/proof`, `/canada/about`, `/canada/join` |
+| Moral sign + proof | ✅ | `sc-petition-canada.js` · **4 public-mandate commitments** (self-reported, rate-limited, not identity-verified) |
+| Satohash template | ✅ | Local JSON — `sherpacarta-canada-referendum-v1` |
 | Federal e-petition | ⏳ | Needs MP sponsor + e-### number |
-| MLA/MP briefing packages | ⏳ | EXECUTIVE_SUMMARY + CANADA doc |
-| Municipal Safe Harbour pilots | ⏳ | Vancouver, Victoria |
+| MLA/MP briefing packages | ✅ | `EXECUTIVE_SUMMARY`, `CANADA-BC-CHALLENGE`, `/briefing`, `/leave-behind` |
+| Municipal Safe Harbour pilots | ⏳ | Vancouver, Victoria — `/bc/safe-harbour` |
+| Paper petition programme | ✅ | `/canada/paper` + batch API (organizer token gated) |
 
 ---
 
 ## Phase 4 — Global Scale (2027+)
 
 | Deliverable | Status | Notes |
-|-------------|--------|-------|
+| --- | --- | --- |
 | Public JSON API | ✅ | `/api/v1/` — 114 articles, hash, OpenAPI |
 | MCP server | ✅ | `packages/sherpacarta-mcp` (stdio) |
 | npm SDK | ✅ Local | `@giveabit/sherpacarta` — publish pending |
 | Embed widget | ✅ | `embed.js` |
 | Jurisdictions map | ✅ | `/jurisdictions` + `data/jurisdictions.json` — CA live, UK/EU planned |
-| Wallets registry | ✅ | `data/wallets.json` — BTC live, LN pending, SP planned |
+| Wallets registry | ✅ | `data/wallets.json` — BTC live, **LN live**, SP planned |
 | Live status probes | ✅ | `/status` browser-side checks |
-| Full charter i18n | ⏳ | UI locales exist; article bodies mostly English |
-| Dedicated locale routes | ⏳ | `/es/`, `/fr/` with hreflang |
+| Full charter i18n | ⏳ | English-only on purpose; French Canada briefing (`/briefing-fr`) is a separate page |
+| Dedicated locale routes | ⏳ | No `/es/` `/fr/` routes; parked language grid removed 2026-12-29 |
+| Rights calculator | ✅ | `/calculator` |
+| Archive + citation | ✅ | `/archive`, `/cite` — citation carries version + hash record |
 | UK petition path | ⏳ | After Canada traction — UK-specific legal brief |
 | EU pilot states | ⏳ | Pick 1–2 + FR/DE briefings |
-| Public signature ledger | ⏳ | Privacy-preserving aggregate counts |
-| Organization endorsement portal | ⏳ | Verified institutional signers |
+| Public signature ledger | ⏳ | Privacy-preserving aggregate counts (Canada campaign is the first) |
+| Organization endorsement portal | ⏳ | `/coalition` — seats by invitation, nothing listed until signed and verified |
 | Annual global council (Art. 114) | ⏳ | Nostr + on-chain minutes |
-| Lightning LNURL live | ✅ | `sherpacarta@breez.tips` |
 | Silent Payments address | ⏳ | Optional privacy-preserving donate path |
+
+---
+
+## Phase 5 — Trust & Verification ✅ (2026-12-29 trust pass)
+
+| Deliverable | Status | Notes |
+| --- | --- | --- |
+| One reproducible document hash | ✅ | `sha256sum charter.txt` = `/api/v1/hash.json` = footer = Stamp button |
+| Charter stamped on Satohash | ⏳ pending | Stamp `307e2f8a-b1ea-407d-adb8-a338430a916a`; record `/data/charter-stamp.json`; a watcher flips the record to `confirmed` with block height |
+| Verify API | ✅ | `POST https://api.satohash.io/api/verify` — unknown hash → 404 + `{verified:false}` (renders "Not proven") |
+| Public health widget | ✅ | Homepage "Satohash API: Online" (fixed 2026-12-29) |
+| Honest disclosure notes | ✅ | Visitor-facing notes on treasury / security / jurisdictions / nostr / press — no internal QA banners |
+| Static structured data | ✅ | WebSite, CreativeWork, Organization, FAQPage JSON-LD in `<head>` |
+| Accessibility touch targets | ✅ | Footer/legal links ≥ 24 px |
+| Treasury transparency | ✅ / ⏳ | Page shows 0 sats on the published address by design; **12,884 sats sit on the earlier address `bc1qhm5…`** — recovery guide `docs/TREASURY-RECOVERY-GUIDE.md` |
+
+---
+
+## In flight (Kanban, 2026-12-29)
+
+- **Parked-page reframes** (card t_f3fdd816): `/cite` promote · `/coalition` sharpen · `/map` → Organizing Map · `/film` → "Why digital rights matter"
+- **Stamp confirmation** (watch cron): record flips to confirmed when a Bitcoin block contains it
+- **Treasury custody**: old address seed location + sweep to the published taproot address (Cam)
 
 ---
 
 ## Editable Document Model
 
 | Mode | Who | Where stored | Published |
-|------|-----|--------------|-----------|
+| --- | --- | --- | --- |
 | Read | Everyone | CDN | Public |
 | Edit (draft) | Anyone | localStorage | Private |
 | Propose amendment | Signatories | localStorage + Nostr | Optional public |
@@ -104,11 +137,11 @@ See **[CANADA-BC-CHALLENGE.md](CANADA-BC-CHALLENGE.md)**.
 ## API & MCP (Live)
 
 ```
-GET  /api/v1/charter.json       — full charter index
+GET  /api/v1/charter.json        — full charter index
 GET  /api/v1/articles/art-N.json — single article
-GET  /api/v1/hash.json          — canonical SHA-256
-GET  /api/v1/index.json         — endpoint catalog
-GET  /api/v1/openapi.json       — OpenAPI spec
+GET  /api/v1/hash.json           — canonical SHA-256 of charter.txt + stamp record
+GET  /api/v1/index.json          — endpoint catalog
+GET  /api/v1/openapi.json        — OpenAPI spec
 ```
 
 **MCP tools:** `search_charter`, `get_article`, `get_pillar_summary`, `link_satohash_stamp`
@@ -122,7 +155,9 @@ GET  /api/v1/openapi.json       — OpenAPI spec
 - Full backend with user accounts
 - Forced Nostr login to read charter
 - Machine-translated binding legal text without human review
+- Any page that implies global signup totals — local signatures never leave the device; only the Canada campaign counts commitments, and they are self-reported
+- Publishing an internal agent name or personal alias as the product identity
 
 ---
 
-*Part of the [Give A Bit](https://giveabit.io) family.*
+*Part of the [Give A Bit](https://giveabit.io/) family.*

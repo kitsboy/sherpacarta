@@ -1,6 +1,6 @@
 # SherpaCarta — How to Use
 
-**688 features** · **BUILD 20260707-688** · [sherpacarta.org](https://sherpacarta.org)
+**688+ features** · **BUILD 812** · [sherpacarta.org](https://sherpacarta.org)
 
 This guide covers everyday use. Power features live behind **⌘K** and the **BUILD** badge.
 
@@ -12,7 +12,7 @@ This guide covers everyday use. Power features live behind **⌘K** and the **BU
 2. **Read** the hero and mission — privacy as a human right
 3. **Open the charter** — big green button, or press **C**
 4. **Sign** — scroll to *Sign the Charter* or press **G**
-5. **Share** — official channels only: [@give_bit](https://twitter.com/give_bit), Nostr `kimi@giveabit.io`, [GitHub](https://github.com/kitsboy/sherpacarta)
+5. **Share** — official channels only: [@give_bit](https://twitter.com/give_bit), Nostr `sherpa@sherpacarta.org`, [GitHub](https://github.com/kitsboy/sherpacarta)
 
 No account. No cookies. Everything stays in your browser unless you choose Nostr publish.
 
@@ -80,7 +80,7 @@ Essential articles bar: **Art. 11** (Privacy), **Art. 12** (Data Sovereignty), *
 2. Sign section → **Nostr setup** wizard (or ⌘K → *Nostr Setup Wizard*)
 3. **Connect Nostr** — pubkey stays local; keys never touch our servers
 4. Propose **amendments** — published to relays when connected
-5. Copy **NIP-05**: `kimi@giveabit.io` (footer or ⌘K)
+5. Copy **NIP-05**: `sherpa@sherpacarta.org` (footer or ⌘K)
 6. QR for NIP-05: ⌘K → *QR — Nostr NIP-05*
 
 ---

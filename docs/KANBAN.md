@@ -1,7 +1,7 @@
 # SherpaCarta Kanban — Finish Later
 
 **Owner:** Cam (decisions) · Kimi/M4 (orchestration/docs) · Grok/M3 (code when unblocked)  
-**Updated:** 2026-09-10 (goodbye: first-choice journey + curated bundle + lazy modules)
+**Updated:** 2026-12-29 (trust pass: canonical hash, Satohash stamp, sherpa@ identity, about/faq, clean sitemap; reframes in flight)
 **Implementation map:** `docs/IMPLEMENTATION-MAP.md` · **Execution map:** `docs/NEXT-100-FULL-EXECUTION.md` · **Gap register:** `docs/DEEP-GAP-REGISTER.md`
 **Live site:** https://sherpacarta.org  
 **Session summaries:** `SESSION-SUMMARY-2026-07-09-security-audit.md` · `SESSION-SUMMARY-2026-07-09.md`  
@@ -35,7 +35,7 @@ Use this board in Obsidian / Linear / GitHub Projects. Do **not** invent endorse
 - [x] HRF YouTube embed (privacy-friendly)
 - [x] OG cards + social meta
 - [x] BTC on-chain treasury address live + mempool dashboard
-- [x] NIP-05 works: `kimi@giveabit.io` on **giveabit.io**
+- [x] NIP-05 works: `sherpa@sherpacarta.org` on sherpacarta.org (parent alias `sherpa@giveabit.io`)
 - [x] Jurisdictions map CA → UK/EU scaffolding (`/jurisdictions`)
 - [x] Honest wallets registry + live `/status` probes
 - [x] TEMP Lightning warnings (site does not claim LN is live)
@@ -56,9 +56,9 @@ Use this board in Obsidian / Linear / GitHub Projects. Do **not** invent endorse
 
 | ID | Card | Notes |
 |----|------|-------|
-| A1 | **Pick official Lightning destination** | giveabit already has live LNURL-pay: `kimi@giveabit.io` and `cam@giveabit.io`. Choose which (if any) is **SherpaCarta movement** money vs personal. |
-| A2 | **Wire Lightning into site** | After A1: set `public/data/wallets.json` → `lightning.status: live`, `lud16` / `lnurl`; remove TEMP UI. 🤖 |
-| A3 | **Confirm BTC treasury key custody** | Address `bc1qhm5ndfjhqxdk3cx0pngyps4f5nnwdckulmge6c8keyf2pk0neqtshjn8ad` — seed backup, device offline, who controls. |
+| A1 | ~~Pick official Lightning destination~~ **DONE** | Live `sherpacarta@breez.tips` (Breez Spark). |
+| A2 | ~~Wire Lightning into site~~ **DONE** | `public/data/wallets.json` → `lightning.status: live`; `/status` line corrected 2026-12-29. |
+| A3 | **Confirm BTC treasury key custody** | **12,884 sats sit on `bc1qhm5…` (not on the site)**; published taproot `bc1p2e4…` has 0. Seed location unknown — see `docs/TREASURY-RECOVERY-GUIDE.md`. |
 | A4 | **Multi-sig plan (when treasury grows)** | Optional 2-of-3; document cosigners. |
 | A5 | **Silent Payments (BIP-352)** | Optional privacy donate path; needs SP wallet + address in `wallets.json`. |
 | A6 | **Public spend policy** | Short honest “what donations fund” on `/treasury`. |
@@ -231,7 +231,7 @@ _Nothing in flight. Security remediations shipped; remaining work is Cam-gated o
 
 ```
 MONEY     BTC live · LN exists on giveabit but NOT wired to sherpacarta · SP later
-IDENTITY  NIP-05 kimi@giveabit.io works · confirm pubkey ownership story
+IDENTITY  NIP-05 sherpa@sherpacarta.org works · confirm pubkey ownership story
 CANADA    Code done · need MP + e-### + paper in the wild
 WORLD     /jurisdictions scaffold · UK/EU need legal briefs first
 CODE      Site healthy · most remaining work is human decisions

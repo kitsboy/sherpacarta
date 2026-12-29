@@ -41,15 +41,16 @@ It synthesizes:
 
 ---
 
-## Current status (26 August 2026)
+## Current status (29 December 2026)
 
-- **114** articles live in `data/charter.json` with generated API, exports, and sitemap
-- **Start here** onboarding separates citizen, participant, organizer, and verifier journeys
-- **Canada offering** keeps public mandate, federal paper, and official e-petition paths separate
+- **114** articles live in `data/charter.json` (v2.0) with generated API, exports, and sitemap
+- **Canonical hash** = `SHA-256(charter.txt)` = `1221d748778836ee…d6ab09e5`; served at `/api/v1/hash.json`, printed in the footer, reproducible with `sha256sum charter.txt`
+- **Charter stamped on Satohash** 2026-12-29 — stamp `307e2f8a-b1ea-407d-adb8-a338430a916a`, status pending until a Bitcoin block confirms it; record `/data/charter-stamp.json`
+- **About** (`/about` — "no legal entity yet") and **FAQ** (`/faq`) pages published
+- **Product identity**: NIP-05 `sherpa@sherpacarta.org`; Lightning live at `sherpacarta@breez.tips`; on-chain treasury `bc1p2e4c0pn…j5xq` (0 sats today; earlier address `bc1qhm5…` holds 12,884 sats — see `docs/TREASURY-RECOVERY-GUIDE.md`)
+- **Canada campaign**: 4 public-mandate commitments (self-reported, rate-limited, not identity-verified); paper, official and organizer paths live
 - **Local-first signing** stores the general commitment in the browser by default
-- **Satohash proof guide** explains SHA-256, pending/confirmed status, and independent checking
-- **Public release manifest** records document/proof claims at `/release-manifest.json`
-- Public API, npm SDK, MCP server, treasury, security, support, and accessibility surfaces
+- Public API, MCP server, embed widget, treasury, status, security, support, and accessibility surfaces
 - Open source, CC0 public domain, Bitcoin-funded, with claims constrained by published evidence
 
 Counts, endorsements, official status, and Bitcoin confirmation must be read from current source records—not marketing copy.

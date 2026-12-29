@@ -1,6 +1,6 @@
 # SherpaCarta — Features
 
-**BUILD:** 20260707-688  
+**BUILD:** 812 (feature groups below accumulate since BUILD 688)  
 **Modules:** `sc-enhancements.js` (1–100) + `v2`–`v6` (101–405) + `sc-upgrades-b1`–`b13` (406–687) + press outlets (688)  
 **How to use:** [USAGE.md](USAGE.md)
 

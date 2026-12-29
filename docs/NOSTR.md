@@ -1,8 +1,9 @@
 # SherpaCarta — Nostr integration
 
-**Updated:** 2026-08-11  
+**Updated:** 2026-12-29  
 **Domain:** https://sherpacarta.org  
-**Status:** NIP-05 live on this domain · NIP-07 optional publish · local-first signatures  
+**Status:** NIP-05 live on this domain (public identity `sherpa@sherpacarta.org`) · NIP-07 optional publish · local-first signatures  
+**2026-12-29:** all public pages now show only `sherpa@sherpacarta.org`; the internal ops alias still resolves in `/.well-known/nostr.json` but is no longer published on the site.
 
 ---
 

@@ -7,7 +7,7 @@ A living charter of **114 articles** protecting privacy, data sovereignty, freed
 > Privacy is not a feature. It is a birthright.
 
 **Live site:** [https://sherpacarta.org](https://sherpacarta.org)  
-**Current release:** 2026-08-26 trust/onboarding release · **Design principle:** Read → Sign → Verify
+**Current release:** 2026-12-29 trust pass (BUILD 812 · SW v9.16 · asset v=927) · **Design principle:** Read → Sign → Verify
 
 ---
 
@@ -60,7 +60,7 @@ sherpacarta/
 │   │   └── sc-press-outlets.js
 │   ├── canada/                # Canada campaign pages
 │   ├── api/v1/                # Public JSON API
-│   └── sw.js                  # Service worker (v5.3)
+│   └── sw.js                  # Service worker (v9.16)
 ├── packages/
 │   ├── sherpacarta/           # @giveabit/sherpacarta SDK
 │   └── sherpacarta-mcp/       # MCP server
@@ -83,13 +83,11 @@ Start with [Start here](https://sherpacarta.org/start.html) for the user journey
 | [Formal Document Packet](docs/FORMAL-DOCUMENT-PACKET.md) | Letterhead-ready, executive, technical, and legal-safe material |
 | [Legal & Truth Guide](docs/LEGAL-TRUTH-GUIDE.md) | Required claims and status vocabulary |
 | [Technical Architecture](docs/TECHNICAL-ARCHITECTURE.md) | Current stack, data boundaries, security invariants |
-| [Formal Document Packet](docs/FORMAL-DOCUMENT-PACKET.md) | Letterhead-ready, executive, technical, and legal-safe material |
-| [Legal & Truth Guide](docs/LEGAL-TRUTH-GUIDE.md) | Required claims and status vocabulary |
-| [Technical Architecture](docs/TECHNICAL-ARCHITECTURE.md) | Current stack, data boundaries, security invariants |
 | [Mission](docs/MISSION.md) | Purpose, values, audience |
 | [Marketing & Press](docs/MARKETING.md) | Voice, templates, press boilerplate |
 | [Canada & BC Challenge](docs/CANADA-BC-CHALLENGE.md) | First jurisdiction strategy |
-| [Roadmap](docs/ROADMAP.md) | Platform phases (Nostr, API, i18n) |
+| [Roadmap](docs/ROADMAP.md) | Platform phases 1–5, current status (v4.0, 2026-12-29) |
+| [Treasury Recovery Guide](docs/TREASURY-RECOVERY-GUIDE.md) | Where every sat is, how to verify seeds, sweep and prove |
 | [Deployment](docs/DEPLOYMENT.md) | Cloudflare Pages, build, deploy.sh |
 | [Features](docs/FEATURES.md) | All enhancements by group (405 + sprints) |
 | [Usage](docs/USAGE.md) | How-to guide + video script outline |
@@ -105,12 +103,14 @@ Start with [Start here](https://sherpacarta.org/start.html) for the user journey
 - Dark/light theme, custom cursor, command palette (⌘K)
 - **114-article charter** — chapter browser, search, sign, share, Satohash stamp
 - **Canada petition** — moral sign, passkey, Nostr, merkle proof ([/canada/](https://sherpacarta.org/canada/))
-- Rights Protection Calculator, historical timeline, adoption heatmap
-- **Press section** — linked outlet cards, brand icons, mobile marquee
+- Rights Protection Calculator, historical timeline, organizing map (`/map`)
+- **Press room** (`/press`) — no coverage claimed; kit, not a clip file
 - Treasury dashboard, bug bounty page, embeddable sign widget
 - Public API (`/api/v1/`), MCP server, npm SDK (publish pending)
 - Nostr sign-in (NIP-07), amendment proposals, local-first privacy
-- Bitcoin donation + PWA service worker, 143-URL sitemap
+- Bitcoin donation + PWA service worker, 46-URL clean sitemap
+- **Verify the text**: `curl -s https://sherpacarta.org/charter.txt | sha256sum` equals the hash at `/api/v1/hash.json` and the footer; Satohash stamp `307e2f8a…` (pending → confirmed recorded in `/data/charter-stamp.json`)
+- **About** (`/about` — "no legal entity yet") and **FAQ** (`/faq`)
 
 ---
 
