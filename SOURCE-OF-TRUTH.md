@@ -2,7 +2,7 @@
 
 **Project Name:** SherpaCarta  
 **Date:** 2026-09-10 (last updated 2026-12-29 — canonical hash = sha256(charter.txt), Satohash stamp, about/faq pages; deploy log in `LATEST-UPDATE.md`)
-**BUILD:** static `public/` set (+ small React verify surface) · SW **v9.16** · asset `v=927` · BUILD 812
+**BUILD:** static `public/` set (+ small React verify surface) · SW **v9.17** · asset `v=928` · BUILD 813
 **Live:** https://sherpacarta.org  **GitHub:** https://github.com/kitsboy/sherpacarta.git  
 **Repo-HEAD reference:** see latest confirmed deployed SHA in `LATEST-UPDATE.md` (this doc's
 "Last goodbye" line below is historical, superseded by that file).

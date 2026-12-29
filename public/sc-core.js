@@ -1615,8 +1615,8 @@ document.querySelectorAll('[data-count]').forEach(el=>cntObs.observe(el));
 })();
 
 // ═══════════════════════════════════════════════════════════
-// MAP CANVAS — honest DEMO / TEMP organizing interest
-// Not live global signup counts. Seed clusters for UI only.
+// MAP CANVAS — organizing map: strong active bin (deployed) + several open bins (parked)
+// Active campaigns vs open seats. Not live global signup counts. Open seats are invitations.
 // ═══════════════════════════════════════════════════════════
 (function(){
   const canvas=document.getElementById('map-canvas');if(!canvas)return;
@@ -1632,20 +1632,21 @@ document.querySelectorAll('[data-count]').forEach(el=>cntObs.observe(el));
   ctx.setTransform(dpr,0,0,dpr,0,0);
   const W=cssW,H=cssH;
 
-  // Demo seed regions (normalized x/y on map) — TEMP for design, not metrics
+  // Regions (normalized x/y on map). active=true -> filled/verified campaign;
+  // active=false -> hollow open seat (invitation, never a claim).
   const DEMO_REGIONS=[
-    {id:'eu',name:'European Union',note:'Next legal path · global charter',cx:.52,cy:.36,r:.055,weight:.85,hot:true},
-    {id:'uk',name:'United Kingdom',note:'Next legal path · global charter',cx:.48,cy:.30,r:.03,weight:.8,hot:true},
-    {id:'us',name:'United States',note:'Demo interest seed',cx:.22,cy:.42,r:.06,weight:.6,hot:true},
-    {id:'ca',name:'Canada',note:'Live national offering',cx:.18,cy:.32,r:.05,weight:.75,hot:true},
-    {id:'latam',name:'Latin America',note:'Demo seed',cx:.28,cy:.62,r:.05,weight:.45},
-    {id:'br',name:'Brazil',note:'Demo seed',cx:.34,cy:.70,r:.035,weight:.4},
-    {id:'nordic',name:'Nordics',note:'Demo seed',cx:.54,cy:.24,r:.028,weight:.5},
-    {id:'af',name:'Africa',note:'Demo seed',cx:.54,cy:.58,r:.05,weight:.4},
-    {id:'in',name:'India',note:'Demo seed',cx:.68,cy:.48,r:.045,weight:.55,hot:true},
-    {id:'sea',name:'SE Asia',note:'Demo seed',cx:.76,cy:.55,r:.04,weight:.45},
-    {id:'jp',name:'East Asia',note:'Demo seed',cx:.82,cy:.40,r:.035,weight:.4},
-    {id:'au',name:'Australia / NZ',note:'Demo seed',cx:.84,cy:.72,r:.035,weight:.45},
+    {id:'eu',name:'European Union',note:'Open seat',href:'/start.html',cx:.52,cy:.36,r:.055},
+    {id:'uk',name:'United Kingdom',note:'Open seat',href:'/start.html',cx:.48,cy:.30,r:.03},
+    {id:'us',name:'United States',note:'Open seat',href:'/start.html',cx:.22,cy:.42,r:.06},
+    {id:'ca',name:'Canada',note:'Active campaign',href:'/canada/proof',active:true,cx:.18,cy:.32,r:.05},
+    {id:'latam',name:'Latin America',note:'Open seat',href:'/start.html',cx:.28,cy:.62,r:.05},
+    {id:'br',name:'Brazil',note:'Open seat',href:'/start.html',cx:.34,cy:.70,r:.035},
+    {id:'nordic',name:'Nordics',note:'Open seat',href:'/start.html',cx:.54,cy:.24,r:.028},
+    {id:'af',name:'Africa',note:'Open seat',href:'/start.html',cx:.54,cy:.58,r:.05},
+    {id:'in',name:'India',note:'Open seat',href:'/start.html',cx:.68,cy:.48,r:.045},
+    {id:'sea',name:'SE Asia',note:'Open seat',href:'/start.html',cx:.76,cy:.55,r:.04},
+    {id:'jp',name:'East Asia',note:'Open seat',href:'/start.html',cx:.82,cy:.40,r:.035},
+    {id:'au',name:'Australia / NZ',note:'Open seat',href:'/start.html',cx:.84,cy:.72,r:.035},
   ];
 
   // Soft world plate
@@ -1673,33 +1674,35 @@ document.querySelectorAll('[data-count]').forEach(el=>cntObs.observe(el));
   landBlob(.72,.42,.16,.16,.3); // Asia
   landBlob(.84,.72,.07,.05,.28);// Aus
 
-  // Heat clusters (deterministic-ish per region)
-  DEMO_REGIONS.forEach((reg,ri)=>{
-    const n=Math.round(18+reg.weight*42);
-    for(let i=0;i<n;i++){
-      const angle=(i/n)*Math.PI*2+(ri*.3);
-      const dist=Math.random()*reg.r;
-      const x=(reg.cx+Math.cos(angle)*dist)*W;
-      const y=(reg.cy+Math.sin(angle)*dist)*H;
-      const intensity=.25+reg.weight*.55+Math.random()*.2;
+  // Filled mark for the one active campaign; hollow open seats are invitations.
+  DEMO_REGIONS.forEach((reg)=>{
+    const px=reg.cx*W,py=reg.cy*H;
+    const markerR=reg.r*Math.min(W,420)*1.1;
+    if(reg.active){
+      // Filled / verified campaign mark (Canada) — always rendered fully.
       ctx.beginPath();
-      ctx.arc(x,y,1.2+Math.random()*2.8+(reg.hot?1:0),0,Math.PI*2);
-      ctx.fillStyle=`rgba(52,211,153,${intensity})`;
-      if(reg.hot&&Math.random()>.7){ctx.shadowColor='#3de0a8';ctx.shadowBlur=10;}
+      ctx.arc(px,py,Math.max(markerR*.55,6),0,Math.PI*2);
+      ctx.fillStyle='#f5d76a';
+      ctx.shadowColor='#f5d76a';ctx.shadowBlur=16;
       ctx.fill();
       ctx.shadowBlur=0;
+      ctx.beginPath();
+      ctx.arc(px,py,markerR,0,Math.PI*2);
+      ctx.strokeStyle='rgba(245,215,106,.55)';
+      ctx.lineWidth=1.6;
+      ctx.stroke();
+    }else{
+      // Hollow open seat — outline ring + faint center dot, no adoption fill.
+      ctx.beginPath();
+      ctx.arc(px,py,markerR,0,Math.PI*2);
+      ctx.strokeStyle='rgba(61,224,168,.55)';
+      ctx.lineWidth=1.4;
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(px,py,2.2,0,Math.PI*2);
+      ctx.fillStyle='rgba(61,224,168,.35)';
+      ctx.fill();
     }
-    // Region pin
-    const px=reg.cx*W,py=reg.cy*H;
-    ctx.beginPath();
-    ctx.arc(px,py,reg.hot?5:3.5,0,Math.PI*2);
-    ctx.fillStyle=reg.hot?'#f5d76a':'#3de0a8';
-    ctx.fill();
-    ctx.beginPath();
-    ctx.arc(px,py,reg.hot?10:7,0,Math.PI*2);
-    ctx.strokeStyle=reg.hot?'rgba(245,215,106,.45)':'rgba(61,224,168,.3)';
-    ctx.lineWidth=1.5;
-    ctx.stroke();
   });
 
   // Watermark
@@ -1707,27 +1710,28 @@ document.querySelectorAll('[data-count]').forEach(el=>cntObs.observe(el));
   ctx.font='600 11px DM Mono,monospace';
   ctx.fillStyle='rgba(232,240,232,.35)';
   ctx.textAlign='left';
-  ctx.fillText('DEMO MAP · NOT LIVE TOTALS',14,H-14);
+  ctx.fillText('ORGANIZING MAP · NOT GLOBAL SIGNUPS',14,H-14);
   ctx.restore();
 
-  // Legend
+  // Legend — active campaign links to /canada/proof, open seats invite to /start
   const legend=document.getElementById('map-legend');
   if(legend){
-    legend.innerHTML=DEMO_REGIONS.map((r)=>
-      `<li class="map-legend-item${r.hot?' is-hot':''}">
-        <span class="map-dot" aria-hidden="true"></span>
-        <span class="map-legend-name">${r.name}</span>
-        <span class="map-legend-note">${r.note}</span>
-      </li>`
-    ).join('');
+    legend.innerHTML=['<li class="map-legend-item is-hot"><span class="map-dot" aria-hidden="true"></span><span class="map-legend-name">Active campaigns (1)</span><span class="map-legend-note"><a href="/canada/proof" style="color:var(--em2)">Canada · campaign in motion</a></span></li>']
+      .concat(DEMO_REGIONS.filter(r=>!r.active).map((r)=>
+        `<li class="map-legend-item">
+          <span class="map-dot" aria-hidden="true"></span>
+          <span class="map-legend-name">${r.name}</span>
+          <span class="map-legend-note"><a href="/start.html" style="color:var(--em2)">Open seat · bring the charter here</a></span>
+        </li>`
+      )).join('');
   }
 
-  // Optional: bump “local device” if they signed with a country
+  // Optional: say when this device holds signatures (local only — never a global total)
   try{
     const local=JSON.parse(localStorage.getItem('sc_signers')||'[]');
     if(local.length){
       const sub=document.getElementById('map-stat-sub');
-      if(sub) sub.textContent=`Illustrative seeds + ${local.length} signature(s) on this device · not global totals`;
+      if(sub) sub.textContent=`${local.length} signature(s) on this device · local, not a global total`;
     }
   }catch(_){}
 })();
