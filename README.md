@@ -9,7 +9,7 @@ A living charter of **114 articles** protecting privacy, data sovereignty, freed
 **Live site:** [https://sherpacarta.org](https://sherpacarta.org) · **Design principle:** Read → Sign → Verify
 
 <!-- docs:facts:start -->
-**BUILD:** 815 · SW **v9.19** · asset **v=930** · **114** articles · sitemap **46** clean URLs
+**BUILD:** 816 · SW **v9.20** · asset **v=931** · **114** articles · sitemap **46** clean URLs
 **Canonical hash:** `SHA-256(charter.txt)` = `1221d748778836eedb59b67494b956ffef3a315ec89706126fbfb5cbd6ab09e5`
 **Stamp:** `307e2f8a` — **confirmed · block 982210** · verify https://satohash.io/verify/307e2f8a-b1ea-407d-adb8-a338430a916a · `/data/charter-stamp.json`
 **Rails:** on-chain BTC live (`bc1p2e4c0pny…`) · Lightning live (`sherpacarta@breez.tips`) · Silent Payments planned
