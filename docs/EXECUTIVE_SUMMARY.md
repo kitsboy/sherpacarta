@@ -45,7 +45,7 @@ It synthesizes:
 
 - **114** articles live in `data/charter.json` (v2.0) with generated API, exports, and sitemap
 - **Canonical hash** = `SHA-256(charter.txt)` = `1221d748778836ee…d6ab09e5`; served at `/api/v1/hash.json`, printed in the footer, reproducible with `sha256sum charter.txt`
-- **Charter stamped on Satohash** 2026-12-29 — stamp `307e2f8a-b1ea-407d-adb8-a338430a916a`, status pending until a Bitcoin block confirms it; record `/data/charter-stamp.json`
+- **Charter stamped and confirmed on Bitcoin** — Satohash stamp `307e2f8a-b1ea-407d-adb8-a338430a916a`, **block 982,210** (verified via the family verify API, `verified:true`); receipt `/data/charter-stamp.json` + `.ots`
 - **About** (`/about` — "no legal entity yet") and **FAQ** (`/faq`) pages published
 - **Product identity**: NIP-05 `sherpa@sherpacarta.org`; Lightning live at `sherpacarta@breez.tips`; on-chain treasury `bc1p2e4c0pn…j5xq` (0 sats today; earlier address `bc1qhm5…` holds 12,884 sats — see `docs/TREASURY-RECOVERY-GUIDE.md`)
 - **Canada campaign**: 4 public-mandate commitments (self-reported, rate-limited, not identity-verified); paper, official and organizer paths live

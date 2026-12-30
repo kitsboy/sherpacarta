@@ -2354,6 +2354,8 @@ window.initStampStatusWidget = async function initStampStatusWidget() {
     hashEl.textContent = h ? h.slice(0, 16) + '…' + h.slice(-8) : 'unavailable';
     hashEl.title = h || '';
     if (!data || !data.hash) stampEl.textContent = 'No release stamped yet';
+    else if (data.stampStatus === 'confirmed') stampEl.textContent = 'Confirmed · block ' + (data.stampBlockHeight || '—');
+    else if (data.stampId) stampEl.textContent = 'Pending · ' + String(data.stampId).slice(0, 8);
     else stampEl.textContent = 'Hashed · stamp via Satohash';
   } catch (_) {
     hashEl.textContent = 'unavailable';

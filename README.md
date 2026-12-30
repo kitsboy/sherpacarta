@@ -9,9 +9,9 @@ A living charter of **114 articles** protecting privacy, data sovereignty, freed
 **Live site:** [https://sherpacarta.org](https://sherpacarta.org) · **Design principle:** Read → Sign → Verify
 
 <!-- docs:facts:start -->
-**BUILD:** 814 · SW **v9.18** · asset **v=929** · **114** articles · sitemap **46** clean URLs
+**BUILD:** 815 · SW **v9.19** · asset **v=930** · **114** articles · sitemap **46** clean URLs
 **Canonical hash:** `SHA-256(charter.txt)` = `1221d748778836eedb59b67494b956ffef3a315ec89706126fbfb5cbd6ab09e5`
-**Stamp:** `307e2f8a` — **pending** · verify https://satohash.io/verify/307e2f8a-b1ea-407d-adb8-a338430a916a · `/data/charter-stamp.json`
+**Stamp:** `307e2f8a` — **confirmed · block 982210** · verify https://satohash.io/verify/307e2f8a-b1ea-407d-adb8-a338430a916a · `/data/charter-stamp.json`
 **Rails:** on-chain BTC live (`bc1p2e4c0pny…`) · Lightning live (`sherpacarta@breez.tips`) · Silent Payments planned
 <!-- docs:facts:end -->
 
@@ -115,7 +115,7 @@ Start with [Start here](https://sherpacarta.org/start.html) for the user journey
 - Public API (`/api/v1/`), MCP server, npm SDK (publish pending)
 - Nostr sign-in (NIP-07), amendment proposals, local-first privacy
 - Bitcoin donation + PWA service worker, 46-URL clean sitemap
-- **Verify the text**: `curl -s https://sherpacarta.org/charter.txt | sha256sum` equals the hash at `/api/v1/hash.json` and the footer; Satohash stamp `307e2f8a…` (pending → confirmed recorded in `/data/charter-stamp.json`)
+- **Verify the text**: `curl -s https://sherpacarta.org/charter.txt | sha256sum` equals the hash at `/api/v1/hash.json` and the footer; Satohash stamp `307e2f8a…` — **confirmed in Bitcoin block 982,210** (`/data/charter-stamp.json`)
 - **About** (`/about` — "no legal entity yet") and **FAQ** (`/faq`)
 
 ---

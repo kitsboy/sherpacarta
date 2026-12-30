@@ -196,7 +196,7 @@
     window.updateHashFooter = async function () {
       if (typeof window.charterCanonicalHash !== 'function') return;
       const hash = await window.charterCanonicalHash();
-      el.innerHTML = `<span class="hash-label">CHARTER.TXT SHA-256</span> <code class="hash-val" title="SHA-256 of /charter.txt — verify with: sha256sum charter.txt · click to copy">${hash.slice(0, 16)}…${hash.slice(-8)}</code> <button type="button" class="hash-stamp-btn" onclick="stampCharterOnBitcoin()"><i class="fas fa-stamp"></i> Stamp</button>`;
+      el.innerHTML = `<span class="hash-label">CHARTER.TXT SHA-256</span> <code class="hash-val" title="SHA-256 of /charter.txt — verify with: sha256sum charter.txt · click to copy">${hash.slice(0, 16)}…${hash.slice(-8)}</code> <a class="hash-verify-link" href="/verify?hash=${hash}" title="Verify this fingerprint against Bitcoin">Verify <i class="fas fa-arrow-right" aria-hidden="true"></i></a> <button type="button" class="hash-stamp-btn" onclick="stampCharterOnBitcoin()"><i class="fas fa-stamp"></i> Stamp</button>`;
       el.querySelector('.hash-val')?.addEventListener('click', () => {
         navigator.clipboard.writeText(hash);
         toast('Full charter hash copied', 'success');

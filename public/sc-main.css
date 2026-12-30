@@ -5074,3 +5074,6 @@ input,textarea,[contenteditable="true"]{cursor:text!important}
 .watch-cap{margin-top:.75rem;font-family:var(--mono);font-size:.72rem;color:var(--text3);line-height:1.7}
 .watch-cap a{color:var(--text2)}
 @media(max-width:640px){.watch-video{border-radius:10px}}
+
+.hash-verify-link{display:inline-flex;align-items:center;gap:.25rem;min-height:24px;padding:.2rem .5rem;border:1px solid var(--border2);border-radius:100px;color:var(--em);text-decoration:none;font-size:.55rem}
+.hash-verify-link:hover{background:rgba(20,212,146,.1)}

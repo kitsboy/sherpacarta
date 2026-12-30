@@ -9,9 +9,9 @@
   "canonicalPreview": "Art. 1: Human Dignity in Digital Spaces\nArt. 2: Equality Before Digital Law\nArt. 3: Right to Digital Existence\nArt. 4: Freedom from Digital Servitude\nArt. 5: Right to Informed Digital Citizenship\nArt.…",
   "stampUrl": "https://satohash.io/stamp?ref=sherpacarta",
   "stampId": "307e2f8a-b1ea-407d-adb8-a338430a916a",
-  "stampStatus": "pending",
+  "stampStatus": "confirmed",
   "stampVerifyUrl": "https://satohash.io/verify/307e2f8a-b1ea-407d-adb8-a338430a916a",
-  "stampConfirmedAt": null,
-  "stampBlockHeight": null,
-  "updated": "2026-12-29T20:49:52.699Z"
+  "stampConfirmedAt": "2026-12-30T21:43:59Z",
+  "stampBlockHeight": 982210,
+  "updated": "2026-12-30T21:52:49.204Z"
 }

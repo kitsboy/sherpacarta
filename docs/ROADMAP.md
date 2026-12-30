@@ -3,9 +3,9 @@
 **Version 4.0 — 2026-12-29**
 
 <!-- docs:facts:start -->
-**BUILD:** 814 · SW **v9.18** · asset **v=929** · **114** articles · sitemap **46** clean URLs
+**BUILD:** 815 · SW **v9.19** · asset **v=930** · **114** articles · sitemap **46** clean URLs
 **Canonical hash:** `SHA-256(charter.txt)` = `1221d748778836eedb59b67494b956ffef3a315ec89706126fbfb5cbd6ab09e5`
-**Stamp:** `307e2f8a` — **pending** · verify https://satohash.io/verify/307e2f8a-b1ea-407d-adb8-a338430a916a · `/data/charter-stamp.json`
+**Stamp:** `307e2f8a` — **confirmed · block 982210** · verify https://satohash.io/verify/307e2f8a-b1ea-407d-adb8-a338430a916a · `/data/charter-stamp.json`
 **Rails:** on-chain BTC live (`bc1p2e4c0pny…`) · Lightning live (`sherpacarta@breez.tips`) · Silent Payments planned
 <!-- docs:facts:end -->
 
@@ -35,7 +35,7 @@ Build the defining civic document of the 21st century: a **living, editable, tim
 | Bug bounty page | ✅ | `/security` |
 | Docs: mission, marketing, SEO, deployment, roadmap, handoff | ✅ | `docs/` (refreshed 2026-12-29) |
 | Local signing | ✅ | localStorage, on-device only |
-| OpenTimestamp via Satohash | ✅ | **Charter stamped 2026-12-29** — stamp `307e2f8a…` (pending confirmation; `/data/charter-stamp.json`) |
+| OpenTimestamp via Satohash | ✅ | **Charter stamped and confirmed in Bitcoin block 982,210** (2026-12-29, stamp `307e2f8a…`; receipt `/data/charter-stamp.json` + `/data/charter.txt.ots`) |
 | Canonical release hash | ✅ | `SHA-256(charter.txt)` = `1221d748778836ee…d6ab09e5` — `/api/v1/hash.json`, footer, one reproducible fingerprint |
 | sitemap.xml + robots.txt | ✅ | **46 clean URLs** with lastmod (no `.html` redirects) |
 | About + FAQ pages | ✅ | `/about` (states "no legal entity yet"), `/faq` (10 Qs) |
@@ -110,7 +110,7 @@ See **[CANADA-BC-CHALLENGE.md](CANADA-BC-CHALLENGE.md)**.
 | Deliverable | Status | Notes |
 | --- | --- | --- |
 | One reproducible document hash | ✅ | `sha256sum charter.txt` = `/api/v1/hash.json` = footer = Stamp button |
-| Charter stamped on Satohash | ⏳ pending | Stamp `307e2f8a-b1ea-407d-adb8-a338430a916a`; record `/data/charter-stamp.json`; a watcher flips the record to `confirmed` with block height |
+| Charter stamped on Satohash | ✅ confirmed | Stamp `307e2f8a-b1ea-407d-adb8-a338430a916a` — Bitcoin **block 982,210** (block time 2026-12-29T20:41:32Z); verify returns `verified:true`; `.ots` in `/data/charter.txt.ots` |
 | Verify API | ✅ | `POST https://api.satohash.io/api/verify` — unknown hash → 404 + `{verified:false}` (renders "Not proven") |
 | Public health widget | ✅ | Homepage "Satohash API: Online" (fixed 2026-12-29) |
 | Honest disclosure notes | ✅ | Visitor-facing notes on treasury / security / jurisdictions / nostr / press — no internal QA banners |
@@ -123,7 +123,6 @@ See **[CANADA-BC-CHALLENGE.md](CANADA-BC-CHALLENGE.md)**.
 ## In flight (Kanban, 2026-12-29)
 
 - **Parked-page reframes** (card t_f3fdd816): `/cite` promote · `/coalition` sharpen · `/map` → Organizing Map · `/film` → "Why digital rights matter"
-- **Stamp confirmation** (watch cron): record flips to confirmed when a Bitcoin block contains it
 - **Treasury custody**: old address seed location + sweep to the published taproot address (Cam)
 
 ---
