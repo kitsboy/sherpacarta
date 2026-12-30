@@ -15,6 +15,7 @@
  */
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import HowProofWorks, { stateFromVerdict } from '../trust/HowProofWorks'
+import CopyCitation from './CopyCitation'
 import { SATOHASH_API } from '../../lib/satohash'
 
 const HASH_RE = /^[a-f0-9]{64}$/
@@ -192,6 +193,16 @@ export default function VerifySurface() {
             variant="full"
             labels={SURFACE_LABELS}
           />
+          <div className="mt-4 flex items-center justify-between gap-3 flex-wrap">
+            <p className="text-xs" style={{ color: 'var(--text-secondary)' }}>
+              Copy this exact fingerprint to cite the proof elsewhere.
+            </p>
+            <CopyCitation
+              value={usedHash}
+              label="Copy citation"
+              copied="Copied"
+            />
+          </div>
         </div>
       ) : null}
     </section>

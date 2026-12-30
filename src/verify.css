@@ -51,3 +51,64 @@
 
 .verify-surface .btn-verify:hover { opacity: 0.9; }
 .verify-surface .btn-verify:disabled { opacity: 0.55; cursor: not-allowed; }
+
+/* Magic-UI-style copy-to-citation micro-interaction */
+.verify-surface .copy-citation {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 40px;
+  padding: 0.5rem 1rem 0.5rem 0.85rem;
+  border: 1px solid rgba(184, 137, 58, 0.35);
+  border-radius: 999px;
+  background: var(--surface-raised, #FDFBF5);
+  color: #0E1B2A;
+  font-family: var(--mono, 'DM Mono', monospace);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  overflow: hidden;
+  transition:
+    background var(--dur-fast, 180ms) var(--ease-standard, cubic-bezier(0.4, 0, 0.2, 1)),
+    color var(--dur-fast, 180ms) var(--ease-standard, cubic-bezier(0.4, 0, 0.2, 1)),
+    border-color var(--dur-fast, 180ms) var(--ease-standard, cubic-bezier(0.4, 0, 0.2, 1));
+}
+.verify-surface .copy-citation:hover { background: #F6EED9; }
+.verify-surface .copy-citation:focus-visible {
+  outline: 2px solid #B8893A;
+  outline-offset: 2px;
+}
+.verify-surface .copy-citation:disabled { cursor: progress; opacity: 0.75; }
+.verify-surface .copy-citation[data-copy-state='done'] {
+  background: var(--accent-success, #2F8F5B);
+  color: #fff;
+  border-color: #2F8F5B;
+}
+.verify-surface .copy-citation [class*='copy-citation-idle'],
+.verify-surface .copy-citation [class*='copy-citation-ok'] {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+.verify-surface .copy-citation-swell {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: rgba(184, 137, 58, 0.12);
+  transform: scale(0);
+  pointer-events: none;
+}
+.verify-surface .copy-citation[data-copy-state='done'] .copy-citation-swell {
+  animation: copy-citation-swell 420ms var(--ease-out-expo, cubic-bezier(0.16, 1, 0.3, 1)) forwards;
+}
+@keyframes copy-citation-swell {
+  from { transform: scale(0); }
+  to { transform: scale(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .verify-surface .copy-citation { transition: none; }
+  .verify-surface .copy-citation-swell { animation: none !important; }
+  .verify-surface .copy-citation[data-copy-state='done'] .copy-citation-swell { display: none; }
+}
